@@ -1,80 +1,16 @@
 ---
-title: Support - CJW Apps
-description: "Support for CJW Apps: answers to common questions about the apps, Pro purchases and your data, and how to contact us."
+title: Support - IT Asset Management by CJW Apps (ITAM)
+description: "Support for IT Asset Management by CJW Apps (ITAM): the guides, answers to common questions, and how to contact us."
 ---
 
 # Support
 
-Questions, problems or ideas for any CJW App: email
-[{{ site.email }}](mailto:{{ site.email }}). Please say which app
-and what happened. The [Contact](contact.html) page lists what helps us
-answer quickly.
+Questions, problems or ideas about ITAM: email
+[{{ site.email }}](mailto:{{ site.email }}). Please say which version
+(Microsoft Store or Download) and what happened. The
+[Contact](contact.html) page lists what helps us answer quickly.
 
-- [Entertainment apps](#entertainment-apps): Audiobook Library, eBook AI
-  Reader and eBook Library
-- [ITAM](#cjw-apps-itam)
-
-## <img class="heading-icon" src="assets/brand/cjw-entertainment-icon.svg" alt="" width="30" height="30">Entertainment apps
-
-For **Audiobook Library**, **eBook AI Reader** and **eBook Library**.
-Please say which app and whether you use Android or Windows.
-
-<div class="faq">
-<details markdown="1">
-<summary>Do I need an account?</summary>
-
-No. The apps have no accounts with us. To use OneDrive you sign in to
-Microsoft on its own page. For Google Drive, use Google's own app (the
-Google Drive app on Android, or Google Drive for desktop on Windows) and add
-its folder in the app.
-
-</details>
-<details markdown="1">
-<summary>Where is my library kept?</summary>
-
-On your device. Uninstalling the app removes it. Books in your cloud
-storage stay there.
-
-</details>
-<details markdown="1">
-<summary>How do I stop the app using my OneDrive or Google Drive?</summary>
-
-Disconnect it in the app (Sources), or remove a Google Drive folder you
-added. You can also remove the app's access in your Microsoft or Google
-account settings.
-
-</details>
-<details markdown="1">
-<summary>Will the app change my files?</summary>
-
-Only when you ask: with Update files / Update original file (Pro) you can
-choose to save a book's details back into its file.
-
-</details>
-<details markdown="1">
-<summary>How do I get Pro?</summary>
-
-Pro is a one-off purchase in Google Play or the Microsoft Store, from the
-app's Settings. Each app has its own Pro.
-
-</details>
-<details markdown="1">
-<summary>I bought Pro and reinstalled the app.</summary>
-
-Sign in to the same Google or Microsoft account you bought it with: the
-store gives the purchase back to the app.
-
-</details>
-<details markdown="1">
-<summary>A book won't open.</summary>
-
-Kindle books with DRM can't be opened. For other books, please email us
-the file type and what you see.
-
-</details>
-</div>
-
-## <img class="heading-icon" src="assets/brand/cjw-business-icon.svg" alt="" width="30" height="30">ITAM {#cjw-apps-itam}
+## Guides and common questions
 
 **Read the ITAM guides** for your version:
 [Microsoft Store version](itam/guides/) (Getting Started, Installation &
@@ -163,13 +99,7 @@ folder helps; it never contains passwords or keys.
 </details>
 </div>
 
-## Privacy policies
+## Privacy
 
-- [CJW Apps (all apps)](privacy.html)
-- [Audiobook Library](audiobook-library/privacy.html)
-- [eBook AI Reader](ebook-ai-reader/privacy.html)
-- [eBook Library](ebook-library/privacy.html)
-- [TTS Voice Studio](tts-voice-studio/privacy.html)
-- [ITAM](itam/privacy.html)
-
-[All apps](./)
+See the [ITAM privacy policy](itam/privacy.html), and
+[Data protection](itam/data-protection.html) for schools and trusts.

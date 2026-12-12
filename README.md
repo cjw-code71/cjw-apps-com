@@ -1,6 +1,7 @@
-# CJW Apps website: temporary copy for cjw-apps.com
+# cjw-apps.com: the CJW Apps business website (ITAM)
 
-A temporary copy of https://apps.cwink.com (repository cjw-code71/cjw-apps), served at https://cjw-apps.com
-so the new domain can be checked (Paddle website review) before the real site moves there. Pages are marked
-noindex and point their canonical address at apps.cwink.com. Delete this repository once the main site has
-moved to www.cjw-apps.com.
+The website for IT Asset Management by CJW Apps (ITAM), served at https://cjw-apps.com by GitHub Pages.
+
+- Business only: ITAM's pages, guides, demo form, buy page (Paddle), support, contact, terms, refund and privacy.
+- Settings (support email, Paddle, Turnstile, key service) are in `_config.yml`.
+- This file is not published (see `exclude` in `_config.yml`).

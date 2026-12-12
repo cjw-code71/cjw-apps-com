@@ -3,7 +3,7 @@ title: IT Asset Management by CJW Apps (ITAM) - IT asset management software for
 description: IT Asset Management by CJW Apps (ITAM) is IT asset management software for Windows that keeps your hardware and software licence register on your own PC. Microsoft Store version for small businesses, free for up to 50 assets; Download version for SMEs, schools and trusts.
 ---
 
-<p class="crumbs"><a href="../business/"><img class="crumb-icon" src="../assets/brand/cjw-business-icon.svg" alt="" width="18" height="18">Business</a> › ITAM</p>
+<p class="crumbs"><a href="../"><img class="crumb-icon" src="../assets/brand/cjw-business-icon.svg" alt="" width="18" height="18">Home</a> › ITAM</p>
 
 # <img class="title-icon app-icon" src="../assets/icons/itam.png?v=2" alt="" width="60" height="60">IT Asset Management by CJW Apps
 
@@ -120,4 +120,4 @@ Try everything first with a free 30-day demo key for any edition.
 - Share it with colleagues on your network over HTTPS.
 - A change log, automatic sign-out and scheduled backups.
 
-[Microsoft Store version](store/) · [Download version](download/) · [ITAM privacy policy](privacy.html) · [Support](../support.html) · [Contact](../contact.html) · [Business apps](../business/) · [All CJW Apps](../)
+[Microsoft Store version](store/) · [Download version](download/) · [ITAM privacy policy](privacy.html) · [Support](../support.html) · [Contact](../contact.html)

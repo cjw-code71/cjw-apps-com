@@ -5,7 +5,7 @@ description: The 30-day money-back guarantee for ITAM Download version licence k
 
 # CJW Apps — Refund Policy
 
-*Last updated 9 December 2026*
+*Last updated 12 December 2026*
 
 ## 30-day money-back guarantee
 
@@ -37,12 +37,11 @@ After 30 days you can still cancel at any time so that the subscription
 does not renew; the key then runs until its end date. Your rights under
 UK consumer law are not affected.
 
-## Other CJW Apps products
+## The Microsoft Store version
 
-The Microsoft Store version of ITAM and the book apps are sold by
-Microsoft and Google, and their refund policies apply: ask Microsoft
-through the order history in your Microsoft account, or Google through
-your Google Play order history.
+The Microsoft Store version of ITAM is sold by Microsoft, and Microsoft's
+refund policy applies: ask Microsoft through the order history in your
+Microsoft account.
 
 ## Demo keys
 

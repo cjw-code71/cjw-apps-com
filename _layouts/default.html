@@ -2,23 +2,19 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="robots" content="noindex">  <!-- temporary copy for the domain move; the real site is apps.cwink.com -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ page.title }}</title>
   <meta name="description" content="{{ page.description | default: site.description }}">
   {%- if page.noindex %}
   <meta name="robots" content="noindex, nofollow">
   {%- endif %}
-  <link rel="canonical" href="https://apps.cwink.com{{ page.url | replace: 'index.html', '' }}">
+  <link rel="canonical" href="{{ site.url }}{{ page.url | replace: 'index.html', '' }}">
   <link rel="icon" href="{{ site.baseurl }}/assets/icons/cjw-apps.svg" type="image/svg+xml">
   <link rel="icon" href="{{ site.baseurl }}/assets/icons/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="{{ site.baseurl }}/assets/icons/apple-touch-icon.png">
-  {%- comment -%} Preview cards when a page is shared (Teams, Slack, email, G2): page.image, else one for its section {%- endcomment -%}
+  {%- comment -%} Preview cards when a page is shared (Teams, Slack, email, G2): page.image, else the ITAM dashboard {%- endcomment -%}
   {%- assign share_image = page.image -%}
-  {%- unless share_image -%}
-    {%- if page.url contains '/itam' or page.url contains '/business' -%}{%- assign share_image = '/itam/guides/images/02-dashboard.png' -%}
-    {%- else -%}{%- assign share_image = '/assets/screenshots/audiobook-library/library.png' -%}{%- endif -%}
-  {%- endunless %}
+  {%- unless share_image -%}{%- assign share_image = '/itam/guides/images/02-dashboard.png' -%}{%- endunless %}
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="CJW Apps">
   <meta property="og:title" content="{{ page.title }}">
@@ -37,8 +33,8 @@
       </a>
       <nav class="menu" aria-label="Site menu">
         <a href="{{ site.baseurl }}/">Home</a>
-        <a href="{{ site.baseurl }}/entertainment/">Entertainment</a>
-        <a href="{{ site.baseurl }}/business/">Business</a>
+        <a href="{{ site.baseurl }}/itam/">ITAM</a>
+        <a href="{{ site.baseurl }}/itam/download/">Download</a>
         <a href="{{ site.baseurl }}/support.html">Support</a>
         <a href="{{ site.baseurl }}/contact.html">Contact</a>
       </nav>
@@ -53,11 +49,12 @@
     <div class="wrap foot">
       <div>
         <div class="foot-brand"><img src="{{ site.baseurl }}/assets/brand/cjw-apps-icon.svg" alt="" width="26" height="26">CJW Apps</div>
-        <div class="foot-note">Your Data, Your Control.<br>No accounts with us, no ads, no tracking.</div>
+        <div class="foot-note">IT asset management on your own PC.<br>No accounts with us, no ads, no tracking.</div>
       </div>
       <nav aria-label="Footer">
-        <a href="{{ site.baseurl }}/entertainment/">Entertainment</a>
-        <a href="{{ site.baseurl }}/business/">Business</a>
+        <a href="{{ site.baseurl }}/itam/">ITAM</a>
+        <a href="{{ site.baseurl }}/itam/store/">Microsoft Store version</a>
+        <a href="{{ site.baseurl }}/itam/download/">Download version</a>
         <a href="{{ site.baseurl }}/support.html">Support</a>
         <a href="{{ site.baseurl }}/contact.html">Contact</a>
         <a href="{{ site.baseurl }}/privacy.html">Privacy policy</a>
@@ -77,8 +74,7 @@
       var base = "{{ site.baseurl }}";
       var path = location.pathname.replace(/index\.html$/, "");
       if (base && path.indexOf(base) === 0) path = path.slice(base.length);
-      var section = /^\/(audiobook-library|ebook-ai-reader|ebook-library|entertainment)\//.test(path) ? "/entertainment/"
-        : /^\/(itam|business)\//.test(path) ? "/business/" : path;
+      var section = /^\/itam\/download\//.test(path) ? "/itam/download/" : /^\/itam\//.test(path) ? "/itam/" : path;
       document.querySelectorAll(".menu a").forEach(function (link) {
         var target = link.getAttribute("href");
         if (base && target.indexOf(base) === 0) target = target.slice(base.length);

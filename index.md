@@ -1,69 +1,60 @@
 ---
-title: CJW Apps - Audiobook, eBook and IT Asset Management Apps
-description: "Privacy-first apps from CJW Apps: audiobook and ebook apps with offline AI voices, a voice studio for Windows, and IT asset management. No ads, no tracking."
+title: IT Asset Management by CJW Apps (ITAM) - IT asset management for Windows
+description: "IT Asset Management by CJW Apps (ITAM): a register of your hardware and software licences that stays on your own PC. Microsoft Store version free for up to 50 assets; Download version for SMEs, schools and trusts."
 ---
 
 <div class="hero">
-  <h1>Your Data, Your Control</h1>
-  <p>No accounts with us, no ads, no tracking. For your books at home, and your IT assets at work.</p>
+  <div class="brand-panel"><img src="assets/brand/cjw-business-logo.svg" alt="CJW Business" width="190" height="80"></div>
+  <h1>IT asset management for small and growing organisations</h1>
+  <p>On Windows. Your records stay on your own PC, not in somebody else's cloud. No account with us, no ads, no tracking.</p>
 </div>
+
+<h2>IT Asset Management by CJW Apps (ITAM)</h2>
+<p>A register of your hardware and software licences, with network discovery, warranty and licence alerts, and a Finance page for budgets. It comes in two versions: choose the one that fits your organisation.</p>
+
+<p><a href="itam/"><img class="card-shot" src="itam/guides/images/02-dashboard.png" alt="ITAM's dashboard" loading="lazy" width="1440" height="900" style="max-width:760px"></a></p>
 
 <div class="cards two">
   <div class="card">
-    <div class="division"><img src="assets/brand/cjw-entertainment-icon.svg" alt="" width="44" height="44"><p class="eyebrow">Entertainment</p></div>
-    <h2><a href="entertainment/">For people with a lot of books</a></h2>
-    <p>Audiobooks and ebooks on Windows, with Android coming soon. Your library stays on your device.</p>
-    <div class="app-list">
-      <div class="icon-row"><a href="audiobook-library/"><img src="assets/icons/audiobook-library.png" alt="" width="30" height="30">Audiobook Library</a></div>
-      <p class="app-note">Your audiobooks from OneDrive, Google Drive or your device, with a player made for audiobooks.</p>
-      <div class="icon-row"><a href="ebook-ai-reader/"><img src="assets/icons/ebook-ai-reader.png" alt="" width="30" height="30">eBook AI Reader</a></div>
-      <p class="app-note">Read your ebooks, or have them read aloud by natural voices that work offline.</p>
-      <div class="icon-row"><a href="ebook-library/"><img src="assets/icons/ebook-library.png" alt="" width="30" height="30">eBook Library</a></div>
-      <p class="app-note">All your ebooks in one tidy library, with a comfortable reader.</p>
-      <div class="icon-row"><a href="tts-voice-studio/"><img src="assets/icons/tts-voice-studio.png" alt="" width="30" height="30">TTS Voice Studio</a></div>
-      <p class="app-note">Make your own voices, and turn books and any text into audiobooks, on your PC (Windows).</p>
+    <div class="card-head">
+      <img class="app-icon" src="assets/icons/itam.png?v=2" alt="" width="56" height="56">
+      <div>
+        <h3><a href="itam/store/">ITAM: Microsoft Store version</a></h3>
+        <div class="platform">For starters and small businesses</div>
+      </div>
     </div>
-    <p class="platform">Windows · Android coming soon · Free to start, optional one-off Pro</p>
-    <div class="card-actions"><a class="btn" href="entertainment/">See the Entertainment apps</a></div>
+    <p>Install it from the Microsoft Store and start straight away. Free for up to 50 assets. ITAM Pro removes the limit and adds Microsoft Intune and Google Workspace imports: £44.99 a month or £454.99 a year, with a 30-day free trial, paid through your Microsoft account.</p>
+    <div class="card-actions">
+      {% include ms-store.html id="9N828LN3WS8V" name="IT Asset Management by CJW Apps" %}
+      <span class="badge free">Free up to 50 assets</span>
+    </div>
+    <div class="card-actions">
+      <a class="btn ghost" href="itam/store/">Editions and prices</a>
+      <a class="btn ghost" href="itam/guides/">Guides</a>
+    </div>
   </div>
+
   <div class="card">
-    <div class="division"><img src="assets/brand/cjw-business-icon.svg" alt="" width="44" height="44"><p class="eyebrow">Business</p></div>
-    <h2><a href="business/">For small and growing organisations</a></h2>
-    <p>Tools for Windows. Your records stay on your own PC, not in somebody else's cloud.</p>
-    <div class="icon-row">
-      <a href="itam/store/"><img class="app-icon" src="assets/icons/itam.png?v=2" alt="" width="30" height="30">ITAM, Microsoft Store version: for starters and small businesses</a>
-      <a href="itam/download/"><img class="app-icon" src="assets/icons/itam.png?v=2" alt="" width="30" height="30">ITAM, Download version: for SMEs and education</a>
+    <div class="card-head">
+      <img class="app-icon" src="assets/icons/itam.png?v=2" alt="" width="56" height="56">
+      <div>
+        <h3><a href="itam/download/">ITAM: Download version</a></h3>
+        <div class="platform">For SMEs and education: schools and school trusts</div>
+      </div>
     </div>
-    <div class="card-actions"><a class="btn" href="business/">See the Business apps</a></div>
+    <p>Installed by your IT team, on one PC or as a Windows service on a server, with a yearly licence key and an invoice. Editions for SMEs (Pro), a school (Education) and a multi-academy trust (Education Trust, several schools in one ITAM). Also for organisations where the Microsoft Store is blocked.</p>
+    <div class="card-actions">
+      <a class="btn" href="itam/download/">Download ITAM</a>
+      <a class="btn ghost" href="itam/download/demo.html">Get a free demo key</a>
+    </div>
+    <div class="card-actions">
+      <a class="btn ghost" href="itam/download/">Editions and prices</a>
+      <a class="btn ghost" href="itam/download/guides/">Guides</a>
+    </div>
   </div>
 </div>
 
-<div class="panel" markdown="1">
+{% if site.g2_url != "" %}<p><a class="btn ghost" href="{{ site.g2_url }}">ITAM is listed on G2</a></p>{% endif %}
+{% if site.sourceforge_url != "" %}<p><a class="btn ghost" href="{{ site.sourceforge_url }}">ITAM reviews on SourceForge</a></p>{% endif %}
 
-## How the book apps use Google Drive
-
-For Audiobook Library, eBook AI Reader and eBook Library only (ITAM does not
-use Google Drive). The apps don't sign in to Google Drive themselves: use
-Google's own app (the Google Drive app on Android, or Google Drive for
-desktop on Windows) and add its folder in the app like any other folder.
-Your books then come to your device through Google's app, never through a
-server of ours. See the [privacy policy](privacy.html).
-
-<details markdown="1">
-<summary>If you connected Google Drive in an earlier version</summary>
-
-Before 7 December 2026 the apps could sign in to Google Drive. A connection
-made then keeps working until you disconnect it:
-
-- **Reading:** the apps list the folders you browse and read the files you
-  add, so they can show covers and details, and play or open your books.
-- **Writing:** only when you ask, the apps save a book's details back into its
-  original file (and, for audiobooks, its cover and chapters).
-
-Your files go straight between your device and Google, and are not used for
-advertising, sold or shared. You can disconnect in the app at any time, or
-remove CJW Apps' access in your Google Account.
-
-</details>
-
-</div>
+<p><a href="itam/">Everything ITAM does</a> · <a href="itam/dfe-fact-sheet.pdf">DfE fact sheet for schools</a> · <a href="itam/privacy.html">Privacy policy</a> · <a href="support.html">Support</a></p>

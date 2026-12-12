@@ -5,7 +5,7 @@ description: Terms for buying an ITAM Download version licence key from CJW Apps
 
 # CJW Apps — Terms and Conditions
 
-*Last updated 9 December 2026*
+*Last updated 12 December 2026*
 
 These terms cover buying a licence key for the **Download version of
 IT Asset Management by CJW Apps (ITAM)** (Pro, Education or Education Trust). Please read them
@@ -26,9 +26,8 @@ receipt, and handles payment questions and refunds. Paddle's
 the payment. You can reach Paddle about an order at
 [paddle.net](https://paddle.net).
 
-Other CJW Apps products are sold by others under their own terms: the
-Microsoft Store version of ITAM and the book apps on Windows by
-Microsoft, and the book apps on Android by Google Play.
+The Microsoft Store version of ITAM is sold by Microsoft, under
+Microsoft's own terms.
 
 ## What you buy
 

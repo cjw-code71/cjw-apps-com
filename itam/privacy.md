@@ -2,7 +2,7 @@
 title: ITAM — Privacy Policy
 ---
 
-<p class="crumbs"><a href="../business/"><img class="crumb-icon" src="../assets/brand/cjw-business-icon.svg" alt="" width="18" height="18">Business</a> › <a href="./">ITAM</a> › Privacy policy</p>
+<p class="crumbs"><a href="../"><img class="crumb-icon" src="../assets/brand/cjw-business-icon.svg" alt="" width="18" height="18">Home</a> › <a href="./">ITAM</a> › Privacy policy</p>
 
 # ITAM — Privacy Policy
 

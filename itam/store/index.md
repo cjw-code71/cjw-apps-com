@@ -3,7 +3,7 @@ title: "IT Asset Management by CJW Apps, Microsoft Store version: for start-ups 
 description: IT asset management for start-ups and small businesses, from the Microsoft Store. Find, label and track every device and software licence, kept on your own PC. Free for up to 50 assets; ITAM Pro £44.99 a month or £454.99 a year, with a 30-day free trial.
 ---
 
-<p class="crumbs"><a href="../../business/"><img class="crumb-icon" src="../../assets/brand/cjw-business-icon.svg" alt="" width="18" height="18">Business</a> › <a href="../">ITAM</a> › Microsoft Store version</p>
+<p class="crumbs"><a href="../../"><img class="crumb-icon" src="../../assets/brand/cjw-business-icon.svg" alt="" width="18" height="18">Home</a> › <a href="../">ITAM</a> › Microsoft Store version</p>
 
 # <img class="title-icon app-icon" src="../../assets/icons/itam.png?v=2" alt="" width="60" height="60">ITAM: Microsoft Store version
 

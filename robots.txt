@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://apps.cwink.com/sitemap.xml
+Sitemap: https://cjw-apps.com/sitemap.xml

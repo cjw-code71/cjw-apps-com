@@ -50,7 +50,7 @@ img { max-width: 100%; height: auto; }
 .bar { display: flex; align-items: center; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap; padding-top: 14px; padding-bottom: 14px; }
 .brand { display: inline-flex; align-items: center; gap: 9px; color: #fff; text-decoration: none; font-weight: 700; font-size: 1.2rem; letter-spacing: .2px; }
 .brand-logo { display: block; height: 52px; width: auto; }
-/* A division logo on its navy, at the top of the Entertainment and Business pages */
+/* A division logo on its navy, at the top of a page */
 .brand-panel { display: inline-flex; background: #0f1720; border-radius: 14px; padding: 12px 20px; margin-bottom: 16px; }
 .brand-panel img { display: block; height: 64px; width: auto; }
 .division { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
@@ -105,7 +105,7 @@ tr:last-child td { border-bottom: 0; }
 .icon-row a:hover { color: var(--accent); }
 .icon-row img { width: 30px; height: 30px; border-radius: 7px; }
 
-/* the book apps on the home page: the same icon links as ITAM's, each with a line about it */
+/* a list of icon links, each with a line about it */
 .app-list { display: grid; gap: 2px; }
 .app-list .icon-row a { gap: 10px; }
 .card .app-list .app-note { color: var(--muted); font-size: .93rem; margin: 0 0 10px 40px; }
