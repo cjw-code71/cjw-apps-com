@@ -69,7 +69,19 @@ Press a picture to see it full size.
   <div class="callout"><strong>Your data stays on your PC</strong><p>No ITAM account and no cloud of ours. Back it up to any folder you choose.</p></div>
 </div>
 
-## New in version 2.9.6
+## New in version 2.9.7
+
+- **A new name:** IT Asset Management by CJW Apps (ITAM for short), with this website and support@cjw-apps.com.
+- **Licences and contracts:** keep contracts beside your software licences (broadband, IT support, leases,
+  maintenance and subscriptions), each with a description, spend category, supplier contact and how it was bought.
+  Mark software as an approved app.
+- **A reminder every three months** to review your licences and contracts, listing the ones that end within 90 days.
+- **IP and MAC addresses** on each asset, and you can search by them. Network scans keep the IP address up to date.
+- **Maker and operating system names written one way** (Dell, not "Dell Inc."), so lists and reports group them
+  properly.
+- **Open an asset from a link** with its serial number, asset tag or name, for example from a helpdesk ticket.
+
+### Also new in 2.9.6
 
 - **Exports your way:** choose the fields, their order and headings for any list, save the layout, and download it
   as CSV or Excel (real dates and pounds, totals and filters). ITAM Pro adds PDF reports.
@@ -81,7 +93,7 @@ Press a picture to see it full size.
 - **Condition and owned / leased / loaned** on each asset, and **Export to Excel** on the Finance page.
 - **A reminder every three months** to review who can sign in to ITAM.
 
-### Also new in 2.9.5
+### Earlier: 2.9.5
 
 - **Operating system support:** ITAM reads each device's Windows or macOS version and shows when its security
   updates stop. The dashboard counts unsupported devices, and the asset list can show only them.

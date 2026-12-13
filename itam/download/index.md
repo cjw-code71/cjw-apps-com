@@ -19,7 +19,7 @@ assets). To try everything first, get a **free 30-day demo key** for the
 edition you want (Pro, Education or Education Trust), sent to you straight
 away.
 
-<p><a class="btn" href="{{ site.key_service }}/download/itam">Download ITAM 2.9.6 (ZIP, about 22 MB)</a>
+<p><a class="btn" href="{{ site.key_service }}/download/itam">Download ITAM 2.9.7 (ZIP, about 22 MB)</a>
 <a class="btn ghost" href="demo.html">Get a free 30-day demo key</a>
 {% if site.paddle.env == "production" %}<a class="btn ghost" href="buy.html">Buy a licence key</a>{% endif %}</p>
 
@@ -76,7 +76,22 @@ schools £549.
   <div class="callout"><strong>Your data stays on your PC</strong><p>No ITAM account and no cloud of ours: your email is only used to send your key. Back it up to any folder you choose.</p></div>
 </div>
 
-## New in version 2.9.6
+## New in version 2.9.7
+
+- **DfE contracts register (schools and trusts):** a ready-made export with the 18 columns of the DfE contracts
+  register template, with its headings: contract type, supplier contact, cost, dates, renewal and notice status
+  worked out for you.
+- **Contracts register review:** a reminder each term (every three months for businesses) to review your licences
+  and contracts, listing the ones that end within 90 days. Each review is written to the change log.
+- **Licences and contracts:** keep contracts beside your software licences (broadband, IT support, leases,
+  maintenance and subscriptions), each with a description, spend category, supplier contact and procurement
+  approach. Mark software as an approved app.
+- **IP and MAC addresses** on each asset, searchable, with network scans keeping the IP address up to date.
+- **Maker and operating system names written one way**, and **links that open an asset** by serial number, asset
+  tag or name.
+- **A new name:** IT Asset Management by CJW Apps (ITAM for short), with this website and support@cjw-apps.com.
+
+### Also new in 2.9.6
 
 - **DfE asset register (schools and trusts):** a ready-made export with the 24 columns of the DfE asset register
   template, in its order and with its headings, retired and disposed assets included.
@@ -88,7 +103,7 @@ schools £549.
 - **Condition and owned / leased / loaned** on each asset, and **Export to Excel** on the Finance page.
 - **Users review:** a reminder each term (every three months for businesses) to check who can sign in to ITAM.
 
-### Also new in 2.9.5
+### Earlier: 2.9.5
 
 - **Operating system support:** ITAM reads each device's Windows or macOS version and shows when its security
   updates stop. The dashboard counts unsupported devices, and the asset list can show only them.

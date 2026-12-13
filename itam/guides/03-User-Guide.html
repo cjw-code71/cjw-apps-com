@@ -103,8 +103,8 @@ use the same dates; CSV files write them <code>2027-12-31</code>.</p>
 <p><strong>Left menu</strong>
 - <strong>Views &amp; Discovery</strong>: All Configuration Items, Servers &amp; Computers, Network Devices, Databases and Software
   Licences, each with a count. Click one to show it.
-- <strong>Data Management</strong>: Add Configuration Item, Add Database and Add Software Licence (admin).
-- <strong>Change Log Ledger</strong>, <strong>Settings</strong> and <strong>About CJW-Apps ITAM</strong> (version, a support link and <strong>Leave a review</strong>).
+- <strong>Data Management</strong>: Add Configuration Item, Add Database and Add Licence or Contract (admin).
+- <strong>Change Log Ledger</strong>, <strong>Settings</strong> and <strong>About ITAM</strong> (version, a support link and <strong>Leave a review</strong>).
 - The three-line button at the top left hides or shows the menu.</p>
 <p><strong>ITAM icon near the clock</strong> (on the PC that runs ITAM): shows that ITAM is running, even with its window closed.
 Click it, or right-click and choose <strong>Open ITAM</strong>, to open the window again. <strong>Quit ITAM</strong> stops the program (it asks
@@ -122,18 +122,30 @@ Click a tile to show that group.</p>
 <h2 id="finding-assets">Finding assets</h2>
 <ul>
 <li><strong>Search</strong>: type in the search box to look across names, tags, serial numbers, makers, models,
-  departments, users and tags. Press <code>/</code> to jump to the search box.</li>
+  departments, users, tags, IP addresses and MAC addresses (type a MAC any way, for example <code>aa-bb-cc-dd-ee-ff</code>).
+  Press <code>/</code> to jump to the search box.</li>
 <li><strong>Filters</strong>: type (or a whole group), status, environment, operating system support (<strong>Unsupported OS</strong> or <strong>OS
   support ending soon</strong>), replacement (<strong>Replacement due within a year</strong> or <strong>Replacement overdue</strong>) and location.
   <strong>Reset</strong> clears them.</li>
 <li><strong>Status pills</strong> under the filters show how many assets have each status; click one to filter by it.</li>
 <li><strong>Columns</strong>: choose which asset details the table shows (purchase date, cost, supplier, warranty end, <strong>Condition</strong>,
-  <strong>Owned / Leased</strong> and <strong>Replace By</strong> start hidden). Your choice is remembered.</li>
+  <strong>Owned / Leased</strong>, <strong>Replace By</strong> and <strong>IP Address</strong> start hidden). Your choice is remembered.</li>
 <li><strong>Sort</strong>: click a column heading.</li>
 <li><strong>Pages</strong>: choose 25, 50, 100 or 250 rows per page at the bottom.</li>
 </ul>
 <p>Click a row to see all of an asset's details, including its hardware lifecycle status, operating system support and
 replace-by date.</p>
+<h3 id="links-to-an-asset">Links to an asset</h3>
+<p>A link can open an asset by its serial number, asset tag or name, for example from a helpdesk ticket or another
+system. Put the address of ITAM in front (the one in your QR labels, for example <code>https://itam-server:5443</code>):</p>
+<ul>
+<li><code>https://itam-server:5443/asset?serial=5CG1234XYZ</code></li>
+<li><code>https://itam-server:5443/asset?tag=OAK-0042</code></li>
+<li><code>https://itam-server:5443/asset?name=OAK-LT-042</code></li>
+</ul>
+<p>The link opens ITAM (sign in first if asked) and then the asset's details. Upper or lower case does not matter. When
+two assets match (for example one serial number from two makers), the list shows both. The link only finds assets
+the person who opens it may see. An asset's own QR label link (<code>/a/</code> and its number) still works too.</p>
 <h3 id="replace-by-date">Replace-by date</h3>
 <p>Every asset with a purchase date has a <strong>Replace by</strong> date: its purchase date plus its type's replacement age (set in
 <strong>Finance → Replacement ages</strong>, for example Laptop 4 years; other types use the write-off period), or sooner when its
@@ -158,6 +170,17 @@ planned date again.</p>
   everyday words for them (for example <em>refurb</em>, <em>second hand</em>, <em>lease</em>, <em>rented</em> or <em>on loan</em>). The asset's
   details show the warranty in green while it runs, amber in its last month, red in its last week and grey once ended.
   Scans and Intune / Google imports never change these.</li>
+<li><strong>IP Address</strong> and <strong>MAC Addresses</strong> (optional): a network scan fills in the IP address it last saw the asset on,
+  with the day (<em>Seen by a network scan</em>), as soon as the scan finishes. It does this for assets it recognises by
+  serial number or MAC address. An address you type has no such date. Scans and Intune / Google syncs remember the
+  asset's MAC addresses, so they recognise it next time; you can add or correct them here (put a space or comma
+  between them). A MAC address belongs to one asset only: ITAM says which asset already has it. A changed IP address
+  from a scan is not added to the asset's History; one you type is.</li>
+<li><strong>Make and OS names are written one way</strong> (2.9.7): <em>Dell Inc.</em>, <em>DELL</em> and <em>Dell Computer Corporation</em> are all
+  saved as <strong>Dell</strong>, and <em>Microsoft Windows 11 Pro</em>, <em>Win11 Pro</em> and <em>WINDOWS 11 PRO</em> as <strong>Windows 11 Pro</strong>. This
+  happens when you save, import or scan, so <strong>Hardware Models</strong> shows one row for each model and the OS support
+  dates are found. Updating to 2.9.7 tidies the assets you already have once (the change log shows how many). A
+  maker ITAM does not know keeps your spelling, without <em>Inc.</em>, <em>Ltd</em> and the like.</li>
 <li><strong>Imported By</strong> (section 5, filled in by ITAM, not editable): where the asset came from (Microsoft Intune, Google
   Workspace, a network scan or a CSV file), who imported it (a user name, or <em>Scheduled run (automatic)</em>) and when,
   with what the source reported (for example Intune's compliance and last check-in). Each Intune or Google import
@@ -238,7 +261,7 @@ finished, press <strong>Close stocktake</strong>: everything not found is marked
 <h2 id="attachments">Attachments</h2>
 <p><em>ITAM Pro and above.</em> Keep files and photos with an asset or a software licence: invoices, orders, quotes, contracts,
 warranty and disposal certificates, photos of the asset or its damage.</p>
-<p><strong>Add files</strong> (editor). Open the asset (or the licence from <strong>Software Licences</strong>). In <strong>Attachments</strong>, choose the
+<p><strong>Add files</strong> (editor). Open the asset (or the licence from <strong>Licences &amp; Contracts</strong>). In <strong>Attachments</strong>, choose the
 <strong>Kind</strong> if you like (left on automatic, a photo is a Photo and anything else is Other), add a <strong>Note</strong>, then press
 <strong>Add files...</strong> and choose one or more files. On a phone or tablet you can take a photo straight away.
 - Files can be up to <strong>5 MB</strong> each. Photos are made smaller before they are sent (longest side 1600 pixels), so phone
@@ -281,7 +304,7 @@ asset list and press <strong>Dispose of...</strong>. Give the reason and say whe
 details. A certificate used as evidence cannot be removed.</p>
 <h2 id="software-licences">Software licences</h2>
 <figure><img alt="" src="images/06-software-licences.png" loading="lazy" /><figcaption class="figure-caption">Software licences</figcaption></figure>
-<p><strong>Software Licences</strong> in the menu (or the dashboard tile) lists every licence with:</p>
+<p><strong>Licences &amp; Contracts</strong> in the menu (or the dashboard tile) lists every licence with:</p>
 <table>
 <thead>
 <tr>
@@ -291,7 +314,7 @@ details. A certificate used as evidence cannot be removed.</p>
 </thead>
 <tbody>
 <tr>
-<td>Software Title</td>
+<td>Name</td>
 <td>Name and publisher</td>
 </tr>
 <tr>
@@ -312,6 +335,30 @@ details. A certificate used as evidence cannot be removed.</p>
 </tr>
 </tbody>
 </table>
+<h3 id="licences-and-contracts">Licences and contracts</h3>
+<p>A licence can be any contract, not only software. In the licence form, <strong>Type</strong> is Software (the default),
+Subscription, Broadband, IT support, Lease, Maintenance or Other. The list shows the type beside the name when it is
+not Software. Contracts get the same end date, <strong>Renews by itself</strong>, notice period and cancel-by alerts as licences.</p>
+<ul>
+<li><strong>Approved app</strong>: tick it for software your school or organisation has approved for staff or pupils to use. The
+  list marks it <strong>Approved</strong>.</li>
+<li><strong>Contract details</strong> (all optional), for a contracts register such as the one the DfE's digital and technology
+  standards ask schools to keep: <strong>Description</strong> (what it is for), <strong>Spend category</strong>, <strong>Supplier contact</strong> (who to
+  contact at the supplier) and <strong>Procurement approach</strong> (how it was bought, for example a framework agreement or three
+  quotes). The last two boxes suggest common answers, and you can type your own.</li>
+<li>The licence CSV file has the columns <code>contract_type</code>, <code>approved_app</code> (yes or no), <code>description</code>, <code>spend_category</code>,
+  <code>supplier_contact</code> and <code>procurement_approach</code>, and the export window has them as fields.</li>
+<li><strong>DfE contracts register</strong> (schools and trusts): in <strong>Export licences…</strong>, this ready-made layout gives the 18
+  columns of the DfE contracts register template, with its headings, so you can paste it into the template. ITAM
+  fills in DfE's contract types (Subscription becomes Licence), the supplier with its contact, the cost and billing
+  period of the current order, whether it renews by itself, the start, end and next renewal dates, the notice in
+  months, and whether a renewal or notice is due. In a trust, add <strong>Schools</strong> or export one school at a time.</li>
+</ul>
+<p><strong>Reviewing the contracts register each term.</strong> At the top of the licences page, <strong>Review of the contracts register</strong>
+says when it was last reviewed and lists the licences and contracts that have ended or end within 90 days. Once a
+term (1 September, 1 January and 1 April; every three months for organisations), check that each one is still needed
+and that its supplier, cost, end date and notice period are right, then press <strong>Mark as reviewed</strong>. Until then the
+bell reminds editors who can see every school. Each review is written to the change log.</p>
 <p>The menu count turns <strong>amber</strong> when a licence expires within a month and <strong>red</strong> within a week (or once
 expired).</p>
 <p><strong>Renewing, cancelling and who looks after it.</strong> In the licence form (<strong>Edit</strong>):</p>
@@ -342,9 +389,9 @@ the licence and use <strong>Named users</strong> near the bottom to list the peo
   year, supplier and PO, notes, and the assets it is installed on (click one to open it). <strong>Edit Licence</strong> (editor)
   opens it for changes.</p>
 </li>
-<li><strong>Licence details &amp; seats</strong> opens the full licence screen (<strong>Settings → Software Licences</strong>): seats bought and in
+<li><strong>Licence details &amp; seats</strong> opens the full licence screen (<strong>Settings → Licences &amp; Contracts</strong>): seats bought and in
   use, how it is billed and licensed, cost, compliance, <strong>Edit</strong> (editor) and <strong>Delete</strong> (admin).</li>
-<li><strong>+ Add Software Licence</strong> (editor) adds one. The fields are explained in the
+<li><strong>+ Add Licence or Contract</strong> (editor) adds one. The fields are explained in the
   <a href="02-Installation-and-Configuration.html#software-licences">Installation &amp; Configuration Guide</a>.</li>
 <li><strong>Orders</strong>: every licence keeps its orders, each with its own date, PO / invoice, supplier, seats, price per seat and
   the dates it covers. Open a licence with <strong>Edit</strong> (editor): the boxes at the top show the <strong>latest order</strong>, and the
@@ -675,6 +722,6 @@ forever; 2 years at first).</li>
 </ul>
 <div class="pager"><a href="02-Installation-and-Configuration.html">&larr; 2. Installation &amp; Configuration</a><a href="04-Troubleshooting.html">4. Troubleshooting &rarr;</a></div>
 </main>
-<footer>ITAM 2.9.6 · Microsoft Store version · CJW Apps · support@cjw-apps.com · cjw-apps.com</footer>
+<footer>ITAM 2.9.7 · Microsoft Store version · CJW Apps · support@cjw-apps.com · cjw-apps.com</footer>
 </body>
 </html>
