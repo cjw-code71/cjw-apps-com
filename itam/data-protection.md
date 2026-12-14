@@ -58,7 +58,7 @@ ITAM only contacts an outside service when an administrator sets it up:
 - **Microsoft and Google**, for sign-in and for reading devices from
   Intune or Google Workspace. ITAM changes nothing in either.
 - **Lifecycle updates** (ITAM Pro and above): once a month ITAM downloads
-  a signed list of hardware models' support dates from apps.cwink.com.
+  a signed list of hardware models' support dates from cjw-apps.com.
   Nothing about you or your devices is sent.
 - **Microsoft Store** (Store version only), to check whether ITAM Pro is
   active.

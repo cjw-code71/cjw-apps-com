@@ -69,7 +69,19 @@ Press a picture to see it full size.
   <div class="callout"><strong>Your data stays on your PC</strong><p>No ITAM account and no cloud of ours. Back it up to any folder you choose.</p></div>
 </div>
 
-## New in version 2.9.7
+## New in version 2.9.8
+
+- **Two-step sign-in:** after the password, a 6-digit code from an authenticator app (such as Microsoft
+  Authenticator or Google Authenticator), with ten one-time backup codes. An administrator can require it for
+  administrators or for everyone. Microsoft and Google accounts keep their own two-step sign-in.
+- **Encrypted backup copies** that open only with their password: download one from any backup, or have ITAM save
+  one to a USB drive, a NAS or a OneDrive folder after each scheduled backup.
+- **Browse for folders** in Settings instead of typing the path.
+- **Support bundle** (in About): one ZIP with the version, settings (never passwords or keys), a health check and
+  the recent log, to attach to a support e-mail.
+- **The hardware lifecycle list** now comes from cjw-apps.com.
+
+### Also new in 2.9.7
 
 - **A new name:** IT Asset Management by CJW Apps (ITAM for short), with this website and support@cjw-apps.com.
 - **Licences and contracts:** keep contracts beside your software licences (broadband, IT support, leases,
@@ -81,7 +93,7 @@ Press a picture to see it full size.
   properly.
 - **Open an asset from a link** with its serial number, asset tag or name, for example from a helpdesk ticket.
 
-### Also new in 2.9.6
+### Earlier: 2.9.6
 
 - **Exports your way:** choose the fields, their order and headings for any list, save the layout, and download it
   as CSV or Excel (real dates and pounds, totals and filters). ITAM Pro adds PDF reports.
@@ -92,16 +104,6 @@ Press a picture to see it full size.
   put it off, with a reason.
 - **Condition and owned / leased / loaned** on each asset, and **Export to Excel** on the Finance page.
 - **A reminder every three months** to review who can sign in to ITAM.
-
-### Earlier: 2.9.5
-
-- **Operating system support:** ITAM reads each device's Windows or macOS version and shows when its security
-  updates stop. The dashboard counts unsupported devices, and the asset list can show only them.
-- **Windows 10 Extended Security Updates:** tick it on a device and enter the date, and it counts as supported
-  until then.
-- **Change log kept by age** (1, 2 or 5 years, or always), with older entries saved to a CSV file in a folder you
-  choose.
-- **Disable a user** when someone leaves, without losing their history.
 
 ## Common questions
 

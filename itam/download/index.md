@@ -19,7 +19,7 @@ assets). To try everything first, get a **free 30-day demo key** for the
 edition you want (Pro, Education or Education Trust), sent to you straight
 away.
 
-<p><a class="btn" href="{{ site.key_service }}/download/itam">Download ITAM 2.9.7 (ZIP, about 22 MB)</a>
+<p><a class="btn" href="{{ site.key_service }}/download/itam">Download ITAM 2.9.8 (ZIP, about 22 MB)</a>
 <a class="btn ghost" href="demo.html">Get a free 30-day demo key</a>
 {% if site.paddle.env == "production" %}<a class="btn ghost" href="buy.html">Buy a licence key</a>{% endif %}</p>
 
@@ -76,7 +76,20 @@ schools £549.
   <div class="callout"><strong>Your data stays on your PC</strong><p>No ITAM account and no cloud of ours: your email is only used to send your key. Back it up to any folder you choose.</p></div>
 </div>
 
-## New in version 2.9.7
+## New in version 2.9.8
+
+- **Two-step sign-in:** after the password, a 6-digit code from an authenticator app (such as Microsoft
+  Authenticator or Google Authenticator), with ten one-time backup codes. An administrator can require it for
+  administrators or for everyone. It helps schools meet the DfE cyber security standards, which ask for
+  multi-factor authentication. Microsoft and Google accounts keep their own two-step sign-in.
+- **Encrypted backup copies:** a backup (with its attachment files) that opens only with its password. Download one
+  from any backup, or have ITAM save one to a USB drive, a NAS or a OneDrive folder after each scheduled backup.
+- **Browse for folders** in Settings instead of typing the path.
+- **Support bundle:** one ZIP with the version, settings (never passwords or keys), a health check and the recent
+  log, to attach to a support e-mail. No asset data.
+- **The hardware lifecycle list** now comes from cjw-apps.com.
+
+### Also new in 2.9.7
 
 - **DfE contracts register (schools and trusts):** a ready-made export with the 18 columns of the DfE contracts
   register template, with its headings: contract type, supplier contact, cost, dates, renewal and notice status
@@ -91,7 +104,7 @@ schools £549.
   tag or name.
 - **A new name:** IT Asset Management by CJW Apps (ITAM for short), with this website and support@cjw-apps.com.
 
-### Also new in 2.9.6
+### Earlier: 2.9.6
 
 - **DfE asset register (schools and trusts):** a ready-made export with the 24 columns of the DfE asset register
   template, in its order and with its headings, retired and disposed assets included.
@@ -102,17 +115,6 @@ schools £549.
   (of the school, or the trust) can put it off, with a reason.
 - **Condition and owned / leased / loaned** on each asset, and **Export to Excel** on the Finance page.
 - **Users review:** a reminder each term (every three months for businesses) to check who can sign in to ITAM.
-
-### Earlier: 2.9.5
-
-- **Operating system support:** ITAM reads each device's Windows or macOS version and shows when its security
-  updates stop. The dashboard counts unsupported devices, and the asset list can show only them.
-- **Windows 10 Extended Security Updates:** tick it on a device and enter the date, and it counts as supported
-  until then.
-- **Chromebook update expiry dates** from Google Workspace, in Hardware Models (Pro and above).
-- **Change log kept by age** (1, 2 or 5 years, or always), with older entries saved to a CSV file in a folder you
-  choose, such as a network share your backups copy.
-- **Disable a user** when someone leaves, without losing their history.
 
 ## Licence keys
 

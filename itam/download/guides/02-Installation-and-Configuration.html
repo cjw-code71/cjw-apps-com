@@ -269,7 +269,7 @@ does not scan the network needs <strong>nothing opened at all</strong>.</p>
 <tr>
 <td>ITAM → Microsoft and Google</td>
 <td><strong>Outbound</strong> to the internet</td>
-<td>Sign-in with Microsoft or Google, Intune, Google Workspace, lifecycle updates (apps.cwink.com)</td>
+<td>Sign-in with Microsoft or Google, Intune, Google Workspace, lifecycle updates (cjw-apps.com)</td>
 </tr>
 </tbody>
 </table>
@@ -424,7 +424,7 @@ CJW Apps.</p>
 </tr>
 <tr>
 <td>Lifecycle updates (Pro)</td>
-<td><code>apps.cwink.com</code></td>
+<td><code>cjw-apps.com</code></td>
 <td>Downloading the signed monthly list of model dates (nothing is sent)</td>
 </tr>
 </tbody>
@@ -560,6 +560,34 @@ Google accounts take a role too.</p>
 <li>New local accounts, invites and people who sign in with Microsoft in organisation mode start as <strong>Viewer</strong>.</li>
 <li>Accounts from before roles existed ("User") became <strong>Editors</strong>, so they keep what they could do.</li>
 </ul>
+<h3 id="two-step-sign-in">Two-step sign-in</h3>
+<p>With two-step sign-in, signing in needs your password <strong>and</strong> a 6-digit code from an authenticator app on your
+phone (Microsoft Authenticator, Google Authenticator, Authy or similar). Someone who learns your password still
+cannot sign in. It is for ITAM's own accounts: Microsoft and Google accounts use their own two-step sign-in. Every
+edition has it.</p>
+<p><strong>Turning it on for your account.</strong> In <strong>Settings → Users &amp; Auth</strong>, under <strong>Two-step sign-in</strong>:</p>
+<ol>
+<li>Type your current password and press <strong>Set up two-step sign-in</strong>.</li>
+<li>In your authenticator app, add an account and scan the QR code (or type the key shown under it).</li>
+<li>Type the 6-digit code the app shows and press <strong>Turn on</strong>.</li>
+<li><strong>Save your ten backup codes.</strong> Each one signs you in once if you do not have your phone. They are shown only
+   this once: print them or keep them somewhere safe, away from the PC.</li>
+</ol>
+<p>From then on, after your password ITAM asks for the code from the app (or a backup code). A code works only once,
+and wrong codes count toward the same lockout as wrong passwords. When you are down to your last backup codes,
+press <strong>New backup codes</strong> (the old ones stop working). To turn it off you need your password and a code.</p>
+<p><strong>Requiring it.</strong> Administrators choose who must use it, above the user list: <strong>Nobody</strong> (each person can still
+turn it on), <strong>Administrators</strong> or <strong>Everyone with an ITAM account</strong>. Turn it on for your own account first. Anyone
+who must use it is asked to set it up at their next sign-in, and can do nothing else in ITAM until they have.</p>
+<p><strong>A lost phone.</strong> Sign in with a backup code, then set up the app again on the new phone (turn it off and on). If
+the backup codes are gone too, an administrator presses <strong>Reset two-step</strong> next to the person in the user list
+(written to the change log). If the built-in <code>admin</code> account is locked out, the recovery key resets its password
+and turns its two-step sign-in off.</p>
+<p><strong>ITAM moved to a new PC.</strong> The app's key is stored encrypted with Windows on the PC that runs ITAM. After ITAM's
+database is moved to another PC, codes from the app cannot be checked there: sign in with a backup code (or ask an
+administrator to reset it), then set it up again.</p>
+<p>This helps with the DfE cyber security standard, which asks for multi-factor authentication on accounts that can
+reach personal or sensitive data.</p>
 <h3 id="automatic-sign-out">Automatic sign-out</h3>
 <p><strong>Settings → Server &amp; Access → Automatic sign-out</strong>: after 15 or 30 minutes (the default), or 1, 2, 4 or 8 hours
 without using ITAM, everyone is signed out, so a window left open on an empty desk does not stay signed in.
@@ -662,8 +690,28 @@ back the files it needs.</p>
   the evidence an auditor or a trust's data protection officer can ask for.</li>
 <li><strong>Moving to another PC</strong>: <strong>Download</strong> a full backup here, then on the other PC use
   <strong>Upload Backup File...</strong> and <strong>Restore...</strong>. Re-enter saved passwords and keys afterwards. The download is the
-  database only: also copy the <code>attachments</code> folder (beside the database) to the same place on the new PC.</li>
+  database only: also copy the <code>attachments</code> folder (beside the database) to the same place on the new PC, or use
+  an <strong>Encrypted copy</strong> (below), which carries the attachment files with it.</li>
 </ul>
+<h3 id="encrypted-copies-usb-drive-nas-or-cloud">Encrypted copies (USB drive, NAS or cloud)</h3>
+<p>A backup that leaves the PC, on a USB drive, a NAS or in OneDrive, should be encrypted, so a lost drive gives away
+nothing. ITAM makes <strong>encrypted copies</strong> (<code>itam_encrypted_&lt;date&gt;_&lt;time&gt;.itambackup</code>): one full backup and the
+attachment files it uses, locked with a password you choose (AES-256). Without the password nobody can open it,
+including CJW Apps. <strong>Keep the password safe, away from the PC: without it the copies cannot be restored.</strong></p>
+<ul>
+<li><strong>One copy now</strong>: press <strong>Encrypted copy</strong> beside a full backup, choose a password (12 characters or more; a
+  short sentence works well) and save the file where you want it.</li>
+<li><strong>After every scheduled backup</strong>: under <strong>Encrypted copies (USB drive, NAS or cloud)</strong>, enter a folder or press <strong>Browse…</strong> (for
+  example <code>E:\ITAM-Backups</code> on a USB drive, or a folder synced to OneDrive), how many copies to keep (5, 10 or 30)
+  and the password, then press <strong>Save</strong>. Each scheduled backup then also writes an encrypted copy there and removes
+  the oldest ones. <strong>Back up and copy now</strong> makes a new backup and its encrypted copy straight away. Choose a folder, not the root of a drive,
+  and a different folder from the backup folder. The password is kept encrypted with Windows on this PC and is
+  never shown again; type a new one to change it, or clear the folder to turn the copies off.</li>
+<li><strong>Opening one</strong>: use <strong>Upload Backup File...</strong>, choose the <code>.itambackup</code> file and type its password. ITAM checks it
+  and adds it to the list (with its attachment files); nothing is restored until you press <strong>Restore...</strong>.</li>
+</ul>
+<p>Making, opening and setting up encrypted copies is written to the change log. This helps with the DfE cyber
+security standard, which asks for physical backups to be encrypted.</p>
 <hr />
 <h2 id="company-name-ci-types-and-dashboard-groups">Company name, CI types and dashboard groups</h2>
 <p><strong>Settings → Config CI &amp; Taxonomy</strong></p>
@@ -1244,10 +1292,10 @@ also carries the Windows and macOS end-of-support dates from endoflife.date, whi
   first: new models, changed dates, models no longer listed and models where your own entry is kept. Press
   <strong>Apply update</strong>, <strong>Later</strong> or <strong>Do not apply</strong>.</li>
 <li><strong>Your own entries always win.</strong> Dates you set and your reference-table entries are never changed by the list.</li>
-<li><strong>Only a download is made.</strong> ITAM fetches one file from apps.cwink.com; nothing about you, your assets or your
+<li><strong>Only a download is made.</strong> ITAM fetches one file from cjw-apps.com; nothing about you, your assets or your
   licence is sent.</li>
 <li><strong>Check now</strong> downloads the list at once. (admin) <strong>Check every month</strong> switches the monthly check off and on.</li>
-<li><strong>A PC without internet</strong>: download <code>https://apps.cwink.com/itam/lifecycle.json</code> on another PC and use
+<li><strong>A PC without internet</strong>: download <code>https://cjw-apps.com/itam/lifecycle.json</code> on another PC and use
   <strong>Import a list file</strong>. It is checked in the same way.</li>
 <li>(admin) <strong>Stop using the list</strong> goes back to the built-in table; your own entries stay.</li>
 </ul>
@@ -1303,6 +1351,6 @@ blank means the purchase cost. The currency is the one chosen on the Software Li
   typing <code>RESET</code>. A full backup is made first.</p>
 <div class="pager"><a href="01-Getting-Started.html">&larr; 1. Getting Started</a><a href="03-User-Guide.html">3. User Guide &rarr;</a></div>
 </main>
-<footer>ITAM 2.9.7 · Download version · CJW Apps · support@cjw-apps.com · cjw-apps.com</footer>
+<footer>ITAM 2.9.8 · Download version · CJW Apps · support@cjw-apps.com · cjw-apps.com</footer>
 </body>
 </html>
