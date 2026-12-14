@@ -20,8 +20,9 @@ for SMEs, schools and school trusts.
 **Guides:** [Microsoft Store version](guides/) ·
 [Download version](download/guides/)
 
-**For schools and trusts:** [DfE standards fact sheet](dfe-fact-sheet.pdf) (PDF, one page):
-how ITAM helps you meet the DfE digital and technology standards, data protection and prices.
+**For schools and trusts:** [ITAM and the DfE standards](dfe-standards.html): which part of ITAM helps
+with each DfE digital and technology standard. Also the [one-page fact sheet](dfe-fact-sheet.pdf) (PDF): the
+standards, data protection and prices.
 
 <div class="shots">
   <figure><a href="guides/images/02-dashboard.png"><img src="guides/images/02-dashboard.png" alt="The dashboard: assets, warranties and licences at a glance" loading="lazy" width="720" height="450"></a><figcaption>The dashboard</figcaption></figure>

@@ -51,8 +51,8 @@ Press a picture to see it full size.
   schools, and Finance by school.
 - **Keep risky devices in view:** devices on Windows or macOS versions that no longer get security updates, and
   hardware past its end of support, are flagged on the dashboard.
-- **Helps you meet the DfE standards** on asset registers and replacement planning: see the
-  [fact sheet](../dfe-fact-sheet.pdf).
+- **Helps you meet the DfE standards** on asset registers and replacement planning: see
+  [ITAM and the DfE standards](../dfe-standards.html) and the [fact sheet](../dfe-fact-sheet.pdf).
 
 ## Editions and prices
 
@@ -62,7 +62,7 @@ Press a picture to see it full size.
 |---|---|---|---|
 | **Free** | Anyone | Up to 50 assets, with no key and no sign-up | Free |
 | **Pro** | SMEs | No asset limit, Microsoft Intune and Google Workspace imports, stocktakes, photos and files, disposal records, PDF reports, monthly lifecycle date updates | £454.99 |
-| **Education** | One school | Pro, plus who has each device: staff, and pupils (name, year and class only, school-owned devices) and loans with due dates | £249 |
+| **Education** | One school | Pro, plus who has each device: staff, and pupils (name, year and class only, school-owned devices), loans with due dates, and the [DfE standards report](../dfe-standards.html) for the termly review and governors | £249 |
 | **Education Trust** | A multi-academy trust | Education for several schools in one ITAM: each school's own buildings and rooms, staff who see only their own school, transfers between schools, schools joining and leaving, and Finance by school | £349 for 2 schools, then £100 for each extra school |
 
 </div>
