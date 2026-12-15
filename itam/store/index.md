@@ -69,7 +69,18 @@ Press a picture to see it full size.
   <div class="callout"><strong>Your data stays on your PC</strong><p>No ITAM account and no cloud of ours. Back it up to any folder you choose.</p></div>
 </div>
 
-## New in version 2.9.8
+## New in version 2.10.0
+
+- **Your own dashboard:** choose what the main page shows from widgets for servers, warranties, support,
+  replacements due, renewals, assets by type, status or location, recent changes, stocktakes, spend, Data Check,
+  backups and reviews. Drag a widget to move it and drag its corner to resize it. Administrators can make their
+  layout the default for everyone, and the asset list can be hidden on the main page.
+- **Operating system support for servers:** end-of-support dates for Windows Server, Ubuntu, Red Hat Enterprise
+  Linux, Debian, CentOS, Rocky Linux, AlmaLinux, SUSE Linux Enterprise Server, Oracle Linux and VMware ESXi, as well
+  as Windows and macOS. Servers on an unsupported version show in the Unsupported OS warning, the filter and
+  Hardware Models.
+
+### Also new in 2.9.8
 
 - **Two-step sign-in:** after the password, a 6-digit code from an authenticator app (such as Microsoft
   Authenticator or Google Authenticator), with ten one-time backup codes. An administrator can require it for

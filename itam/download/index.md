@@ -19,7 +19,7 @@ assets). To try everything first, get a **free 30-day demo key** for the
 edition you want (Pro, Education or Education Trust), sent to you straight
 away.
 
-<p><a class="btn" href="{{ site.key_service }}/download/itam">Download ITAM 2.9.8 (ZIP, about 22 MB)</a>
+<p><a class="btn" href="{{ site.key_service }}/download/itam">Download ITAM 2.10.0 (ZIP, about 22 MB)</a>
 <a class="btn ghost" href="demo.html">Get a free 30-day demo key</a>
 {% if site.paddle.env == "production" %}<a class="btn ghost" href="buy.html">Buy a licence key</a>{% endif %}</p>
 
@@ -76,7 +76,22 @@ schools £549.
   <div class="callout"><strong>Your data stays on your PC</strong><p>No ITAM account and no cloud of ours: your email is only used to send your key. Back it up to any folder you choose.</p></div>
 </div>
 
-## New in version 2.9.8
+## New in version 2.10.0
+
+- **DfE standards report (schools and trusts):** eight checks against the DfE digital and technology standards,
+  each marked Act now, Plan for it or Nothing to act on, with the assets or contracts behind it. Download a PDF for
+  governors or Excel; trusts also get a school-by-school table. See
+  [ITAM and the DfE standards](../dfe-standards.html).
+- **Your own dashboard:** choose what the main page shows from widgets for servers, warranties, support,
+  replacements due, renewals, assets by type, status or location, recent changes, stocktakes, spend, Data Check,
+  backups and reviews. Drag a widget to move it and drag its corner to resize it. Administrators can make their
+  layout the default for everyone, and the asset list can be hidden on the main page. Schools and trusts also get School by school and DfE standards widgets.
+- **Operating system support for servers:** end-of-support dates for Windows Server, Ubuntu, Red Hat Enterprise
+  Linux, Debian, CentOS, Rocky Linux, AlmaLinux, SUSE Linux Enterprise Server, Oracle Linux and VMware ESXi, as well
+  as Windows and macOS. Servers on an unsupported version show in the Unsupported OS warning, the filter and
+  Hardware Models.
+
+### Also new in 2.9.8
 
 - **Two-step sign-in:** after the password, a 6-digit code from an authenticator app (such as Microsoft
   Authenticator or Google Authenticator), with ten one-time backup codes. An administrator can require it for

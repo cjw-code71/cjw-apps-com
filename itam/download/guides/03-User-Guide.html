@@ -68,7 +68,7 @@ footer { max-width:1000px; margin:-40px auto 40px; padding:0 20px; font-size:.85
 </head>
 <body>
 <header class="bar"><div class="inner">
-  <a class="brand" href="../" title="ITAM on cjw-apps.com"><img src="images/itam-icon.png" alt="">ITAM</a>
+  <a class="brand" href="index.html"><img src="images/itam-icon.png" alt="">ITAM</a>
   <nav aria-label="Guides"><a href="index.html" class="">Contents</a><a href="00-Download-Demo-and-Licence-Keys.html" class="">Get ITAM</a><a href="01-Getting-Started.html" class="">1. Getting Started</a><a href="02-Installation-and-Configuration.html" class="">2. Installation &amp; Configuration</a><a href="03-User-Guide.html" class="here">3. User Guide</a><a href="04-Troubleshooting.html" class="">4. Troubleshooting</a></nav>
 </div></header>
 <main>
@@ -96,6 +96,7 @@ use the same dates; CSV files write them <code>2027-12-31</code>.</p>
 <li><a href="#importing-and-exporting">Importing and exporting</a></li>
 <li><a href="#reviewing-discovered-devices">Reviewing discovered devices</a> (editor)</li>
 <li><a href="#hardware-models-and-lifecycle">Hardware models and lifecycle</a></li>
+<li><a href="#dfe-standards-report">DfE standards report</a> (Education)</li>
 <li><a href="#data-check">Data Check</a></li>
 <li><a href="#change-log">Change log</a></li>
 <li><a href="#your-own-settings">Your own settings</a></li>
@@ -119,8 +120,43 @@ administrator can change the time in <strong>Settings → Server &amp; Access</s
 - Your name: click it for your profile and password.
 - <strong>Shutdown/Reset</strong>: built-in <code>admin</code> account only.</p>
 <figure><img alt="" src="images/02-dashboard.png" loading="lazy" /><figcaption class="figure-caption">The dashboard</figcaption></figure>
-<p><strong>Dashboard tiles</strong>: Total Assets, Servers &amp; Computers, Network Devices, Databases and Software Licences.
-Click a tile to show that group.</p>
+<h3 id="your-dashboard">Your dashboard</h3>
+<p>The top of the main page is your <strong>dashboard</strong>. To start with it shows five tiles: Total Assets, Servers &amp; Computers,
+Network Devices, Databases and Licences &amp; Contracts. Click a tile to show that group in the list below.</p>
+<p>Each person can make the dashboard their own:</p>
+<ol>
+<li>Press <strong>Customise</strong> (above the tiles, on the right).</li>
+<li><strong>Add widget…</strong> lists the widgets you can add. Pick one to add it at the end.</li>
+<li><strong>Move</strong> a widget: drag it to where you want it (the others move up to make room). With a keyboard, use its
+   <strong>←</strong> and <strong>→</strong> buttons.</li>
+<li><strong>Resize</strong> a widget: drag the grip in its bottom-right corner sideways, or choose <strong>Small</strong>, <strong>Wide</strong> or
+   <strong>Full width</strong> in its list.</li>
+<li><strong>Remove</strong> takes a widget off.</li>
+<li>Untick <strong>Show the asset list on the main page</strong> to see only the dashboard. The list still opens when you pick
+   something in the left menu, press a tile, or press <strong>Show the asset list</strong>.</li>
+<li>Press <strong>Save</strong>. <strong>Cancel</strong> leaves your dashboard as it was.</li>
+</ol>
+<p>Your dashboard is kept with your account, so it is the same on any PC. <strong>Reset to default</strong> goes back to the default
+dashboard. (admin) <strong>Make this the organisation default</strong> gives the dashboard you are making to everyone who has
+not made their own; it is written to the change log.</p>
+<p>The widgets:</p>
+<ul>
+<li><strong>Warranties ending</strong>: warranties that ended recently or end within 90 days.</li>
+<li><strong>Out of support</strong>: hardware and operating systems out of support, or out of support within a year.</li>
+<li><strong>Replacements due</strong>: assets past or near their <strong>Replace by</strong> date.</li>
+<li><strong>Renewals and cancel-by dates</strong>: licences and contracts to renew, or cancel, soon.</li>
+<li><strong>Assets by type</strong>, <strong>Assets by status</strong> and <strong>Assets by location</strong>.</li>
+<li><strong>Data Check</strong>: how complete your asset details are, and the biggest gaps.</li>
+<li><strong>Recent changes</strong> (administrators and Auditors): the latest entries in the change log.</li>
+<li><strong>Stocktake progress</strong> (Pro): the open stocktakes, and assets not seen for a year.</li>
+<li><strong>Spend this year</strong> (<strong>Can see costs</strong>): this year's hardware and licence spend, and next year's forecast.</li>
+<li><strong>Backups</strong> (admin): the newest backup, restore test and encrypted copy.</li>
+<li><strong>Reviews and sign-in</strong> (editor): the termly users and contracts reviews, and two-step sign-in on administrators.</li>
+<li><strong>School by school</strong> (trust): assets, out of support, replacements due and warranties ending for each school.</li>
+<li><strong>DfE standards</strong> (Education): the marks from the <a href="#dfe-standards-report">DfE standards report</a>.</li>
+</ul>
+<p>You only see the widgets you are allowed to, with your own schools' assets and, without <strong>Can see costs</strong>, no costs,
+even on a dashboard an administrator made the default. Most widgets link to the full list or screen.</p>
 <h2 id="finding-assets">Finding assets</h2>
 <ul>
 <li><strong>Search</strong>: type in the search box to look across names, tags, serial numbers, makers, models,
@@ -709,9 +745,11 @@ reference table or correct its dates in Excel: see the
 support, Status, Source, End of security updates, Vendor bulletin, Last checked). It follows the search box and status
 filter, so you can export, for example, only the unsupported models.</p>
 <h3 id="operating-system-support">Operating system support</h3>
-<p>ITAM reads each asset's <strong>OS</strong> field (for example <code>Windows 11 Pro 23H2</code> or <code>macOS 14 Sonoma</code>) and shows when Microsoft
-or Apple stops sending security updates for it. Windows Enterprise and Education editions get a longer support period
-than Home and Pro, and ITAM allows for that. The status is <strong>Supported</strong>, <strong>Support ending soon</strong> (under 12 months),
+<p>ITAM reads each asset's <strong>OS</strong> field (for example <code>Windows 11 Pro 23H2</code>, <code>macOS 14 Sonoma</code>,
+<code>Windows Server 2019 Standard</code> or <code>Ubuntu 22.04 LTS</code>) and shows when the maker stops sending security updates for it.
+It knows Windows, macOS, Windows Server, Ubuntu, Red Hat Enterprise Linux, Debian, CentOS, CentOS Stream, Rocky Linux,
+AlmaLinux, SUSE Linux Enterprise Server, Oracle Linux and VMware ESXi. Windows Enterprise and Education editions get a
+longer support period than Home and Pro, and ITAM allows for that. The status is <strong>Supported</strong>, <strong>Support ending soon</strong> (under 12 months),
 <strong>Unsupported</strong> or <strong>Unknown</strong> (ITAM cannot tell the version from the OS field: add the version, such as <code>22H2</code>).</p>
 <ul>
 <li><strong>On an asset</strong>: open it to see its operating system support next to its hardware lifecycle.</li>
@@ -719,17 +757,54 @@ than Home and Pro, and ITAM allows for that. The status is <strong>Supported</st
   within 12 months. <strong>Show unsupported</strong> and <strong>Show ending soon</strong> open the asset list with just those assets.</li>
 <li><strong>In the asset list</strong>: the OS column shows a red <strong>Unsupported</strong> or amber <strong>Ending</strong> badge, and the <strong>Unsupported
   OS</strong> and <strong>OS support ending soon</strong> filters list just those assets.</li>
-<li><strong>Under Hardware Models</strong>: the <strong>Operating systems</strong> table lists each Windows and macOS release in use, how many
+<li><strong>Under Hardware Models</strong>: the <strong>Operating systems</strong> table lists each operating system release in use, how many
   assets run it, its end of support and its status, with unsupported releases first. The last column counts the assets
   with Extended Security Updates.</li>
 <li><strong>Extended Security Updates</strong>: if you buy Microsoft's Extended Security Updates for a Windows 10 device, edit the
   asset, tick <strong>Extended Security Updates bought</strong> and enter the date they run until. The asset counts as supported
   until that date.</li>
 </ul>
-<p>Decommissioned assets are left out. The Windows and macOS dates are built into ITAM in every edition; in ITAM Pro
+<p>Decommissioned assets are left out. The operating system dates are built into ITAM in every edition; in ITAM Pro
 the monthly lifecycle update list also brings the latest dates, so new releases appear without updating ITAM.</p>
 <p>Lifecycle information from EOSL.ai and endoflife.date (MIT). Always confirm dates against the vendor's
 bulletin.</p>
+<h2 id="dfe-standards-report">DfE standards report</h2>
+<p>(Education) <strong>DfE standards</strong> (side menu) shows what ITAM's records say against the DfE digital and technology
+standards, and what to act on. It is made for the termly review and for governors. It helps schools meet the DfE
+standards; it does not prove that a school meets them.</p>
+<p>Each part has a mark:</p>
+<ul>
+<li><strong>Act now</strong> (red): something needs doing now, such as a device already out of support.</li>
+<li><strong>Plan for it</strong> (amber): something is due within the next year (90 days for contracts).</li>
+<li><strong>Nothing to act on</strong> (green).</li>
+<li><strong>Not enough details</strong> (grey): ITAM cannot check, for example because no models or dates are filled in.</li>
+</ul>
+<p>The parts are:</p>
+<ol>
+<li><strong>Devices and operating systems out of support</strong>: hardware or operating system support that has ended or ends within
+   a year (switches and other network kit are in part 3).</li>
+<li><strong>Yearly check against the DfE minimums</strong>: laptops and desktop PCs need at least 5 years of support and 3 years of
+   warranty from purchase; tablets 3 years and 2 years.</li>
+<li><strong>Switches, wireless, servers and storage</strong>: support and warranty on network and server kit.</li>
+<li><strong>Replacements due</strong>: assets whose <strong>Replace by</strong> date is within a year, with the cost if you have <strong>Can see costs</strong>.</li>
+<li><strong>Licences and contracts ending</strong>: in the next 90 days.</li>
+<li><strong>Disposals without a data destruction certificate</strong>: disposed of, needing data destruction, and not yet verified.</li>
+<li><strong>Assets not seen in a stocktake for a year</strong>.</li>
+<li><strong>Reviews, backups and sign-in</strong> (whole of ITAM): users list and contracts register reviewed this term, a full
+   backup and a restore test in the last 7 days, an encrypted copy off this PC, and two-step sign-in on every
+   administrator. People limited to some schools do not see this part.</li>
+</ol>
+<p>Each part says which DfE standard it is about. Click <strong>Show the … listed</strong> to see the assets or contracts behind it;
+click an asset to open it, or a licence to go to the licences list. Up to 200 are shown on screen; <strong>Download Excel</strong>
+has every one.</p>
+<p>For a trust, a <strong>School by school</strong> table shows each school's marks. Pick a school in <strong>School</strong> to see the report for
+that school only, or <strong>Whole trust</strong> for everything. School users see their own schools.</p>
+<p><strong>Download PDF</strong> gives a short report for governors (the first 40 of each list). <strong>Download Excel</strong> gives a
+<strong>Summary</strong> sheet, a <strong>Schools</strong> sheet for a trust, and one sheet for each part. Each download is recorded in the
+change log.</p>
+<p>Which part of ITAM helps with each DfE standard (registers, support dates, accounts, backups, devices, network and IT
+support) is set out in <a href="https://cjw-apps.com/itam/dfe-standards.html">ITAM and the DfE standards</a> on the CJW Apps
+website.</p>
 <h2 id="data-check">Data Check</h2>
 <p><strong>Data Check</strong> (side menu) shows how complete your asset details are: the share of key details filled in on active
 assets, and how many assets are missing each one (asset tag, serial number, make, model, location, department, user,
@@ -765,6 +840,6 @@ forever; 2 years at first).</li>
 </ul>
 <div class="pager"><a href="02-Installation-and-Configuration.html">&larr; 2. Installation &amp; Configuration</a><a href="04-Troubleshooting.html">4. Troubleshooting &rarr;</a></div>
 </main>
-<footer>ITAM 2.9.8 · Download version · CJW Apps · support@cjw-apps.com · cjw-apps.com</footer>
+<footer>ITAM 2.10.0 · Download version · CJW Apps · support@cjw-apps.com · cjw-apps.com</footer>
 </body>
 </html>
