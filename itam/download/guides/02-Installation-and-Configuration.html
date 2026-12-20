@@ -157,6 +157,10 @@ in, and others connect to it with their browser.</p>
 <li>Set it up and sign in as described in <a href="01-Getting-Started.html#4-sign-in-for-the-first-time">Getting Started</a>.</li>
 </ol>
 <ul>
+<li><strong>New versions:</strong> about once a day ITAM reads CJW Apps' signed notice of the newest version from <code>cjw-apps.com</code>
+  (nothing is sent). When there is a newer one, administrators see a banner with <strong>What's new</strong>, <strong>Download</strong> and
+  <strong>Later</strong> (Later hides it until the next version), and <strong>About → Updates</strong> shows it too, with <strong>Check for
+  updates</strong> to look now. A PC without internet shows nothing.</li>
 <li><strong>Updates:</strong> quit ITAM (tray icon → <strong>Quit ITAM</strong>), then extract the new zip over the same folder. Your data
   (<code>itam_local.db</code>, <code>backups</code>, <code>attachments</code>) stays. When an update needs to change the database, ITAM first checks
   the database is healthy, then saves a copy and checks the copy, and only then upgrades it. The copy
@@ -216,6 +220,11 @@ subscription. Without a key it is the free version (50 assets).</p>
   Inactive schools do not count, so a school joining later can be set up as Pending. <strong>Settings → Schools &amp; Rooms</strong>
   shows how many are in use.</li>
 <li>The key works offline. It cannot be changed: a changed key is refused.</li>
+<li><strong>Cancelled keys.</strong> When a purchase is refunded, CJW Apps cancels its key. About once a day ITAM downloads CJW
+  Apps' signed list of cancelled keys from <code>cjw-apps.com</code> (nothing is sent). If your key is on it, ITAM is the free
+  version, as after the end date: nothing is deleted. A PC without internet carries on as it is. If you think a key
+  was cancelled by mistake, email <a href="mailto:support@cjw-apps.com">support@cjw-apps.com</a>; once it is off the list,
+  <strong>Check again</strong> in <strong>About</strong> brings it back.</li>
 </ul>
 <h3 id="schools-joining-and-leaving-education-trust">Schools joining and leaving (Education Trust)</h3>
 <p>For an administrator who sees every school, in <strong>Settings → Schools &amp; Rooms</strong>.</p>
@@ -427,6 +436,11 @@ CJW Apps.</p>
 <td><code>cjw-apps.com</code></td>
 <td>Downloading the signed monthly list of model dates (nothing is sent)</td>
 </tr>
+<tr>
+<td>Licence key check and new versions</td>
+<td><code>cjw-apps.com</code></td>
+<td>Downloading the signed list of cancelled licence keys and the notice of the newest version, about once a day (nothing is sent); <strong>Download</strong> opens <code>cjw-apps-keys.cjw-apps.workers.dev</code></td>
+</tr>
 </tbody>
 </table>
 <h3 id="what-is-never-used">What is never used</h3>
@@ -486,9 +500,20 @@ another program has the port), it shows a message saying why.</p>
 <p><strong>Settings → Users &amp; Auth</strong></p>
 <figure><img alt="" src="images/08-users.png" loading="lazy" /><figcaption class="figure-caption">Settings: Users &amp; Auth</figcaption></figure>
 <p>There are three ways to sign in: local accounts, Microsoft and Google. You can use any of them together.</p>
+<p>Users &amp; Auth has four parts, chosen with the buttons along the top (administrators see all four; everyone else sees
+only <strong>My account</strong>):</p>
+<ul>
+<li><strong>My account</strong>: your name, <strong>Sign Out</strong>, <strong>Change My Local Password</strong> and your own two-step sign-in.</li>
+<li><strong>Users</strong>: everyone who can sign in, the <strong>Find a user</strong> box, <strong>+ Add a person</strong> and the termly review.</li>
+<li><strong>Sign-in security</strong>: who must use two-step sign-in, <a href="#password-rules">Password rules</a>,
+  <a href="#signed-in-now">Signed in now</a> and the recovery key.</li>
+<li><strong>Microsoft &amp; Google sign-in</strong>: setting up Sign in with Microsoft and Sign in with Google.</li>
+</ul>
+<p><strong>Find a user.</strong> The list shows the first 25 people. Type part of a name, username or e-mail address in <strong>Find a
+user</strong> to see only the people who match.</p>
 <h3 id="local-accounts">Local accounts</h3>
 <ol>
-<li>Under <strong>Create New Local Account</strong>, enter a username, a temporary password and a <a href="#roles">role</a> (new
+<li>In <strong>Users</strong>, open <strong>+ Add a person</strong>. Under <strong>Create New Local Account</strong>, enter a username, a temporary password and a <a href="#roles">role</a> (new
    accounts start as <strong>Viewer</strong>), and optionally an e-mail address.</li>
 <li>The person signs in with the username (or the e-mail address) and is asked to choose their own password.</li>
 </ol>
@@ -501,8 +526,9 @@ another program has the port), it shows a message saying why.</p>
   they are signed out at once, and their name stays in the change log and asset history. It works for local,
   Microsoft and Google accounts. <strong>Enable</strong> lets them sign in again. You cannot disable your own account or the
   main administrator.</li>
-<li>Five wrong passwords lock a username for 15 minutes; twenty wrong attempts from one address lock that
-  address. Lockouts are written to the change log.</li>
+<li>Wrong passwords lock a username for a while: five wrong passwords and 15 minutes unless you change them in
+  <a href="#password-rules">Password rules</a>. Twenty or more wrong attempts from one address lock that address. Lockouts are
+  written to the change log.</li>
 </ul>
 <h3 id="reviewing-the-users-each-term-or-every-three-months">Reviewing the users each term (or every three months)</h3>
 <p>Check the list of people who can sign in to ITAM once a term (every three months for an organisation that is not a
@@ -565,7 +591,7 @@ Google accounts take a role too.</p>
 phone (Microsoft Authenticator, Google Authenticator, Authy or similar). Someone who learns your password still
 cannot sign in. It is for ITAM's own accounts: Microsoft and Google accounts use their own two-step sign-in. Every
 edition has it.</p>
-<p><strong>Turning it on for your account.</strong> In <strong>Settings → Users &amp; Auth</strong>, under <strong>Two-step sign-in</strong>:</p>
+<p><strong>Turning it on for your account.</strong> In <strong>Settings → Users &amp; Auth → My account</strong>, under <strong>Two-step sign-in</strong>:</p>
 <ol>
 <li>Type your current password and press <strong>Set up two-step sign-in</strong>.</li>
 <li>In your authenticator app, add an account and scan the QR code (or type the key shown under it).</li>
@@ -588,8 +614,38 @@ database is moved to another PC, codes from the app cannot be checked there: sig
 administrator to reset it), then set it up again.</p>
 <p>This helps with the DfE cyber security standard, which asks for multi-factor authentication on accounts that can
 reach personal or sensitive data.</p>
+<h3 id="password-rules">Password rules</h3>
+<p><strong>Settings → Users &amp; Auth → Sign-in security → Password rules</strong> (administrators) sets the rules for ITAM's own accounts. Microsoft and
+Google accounts follow their own rules.</p>
+<ul>
+<li><strong>Shortest password</strong>: 8 (the default), 10, 12, 14 or 16 characters.</li>
+<li><strong>Must include a capital letter, a number and a special character</strong>: on by default. Untick it to allow long
+  passwords made of words, such as three random words written together. Spaces are never allowed.</li>
+<li><strong>Passwords run out</strong>: <strong>Never</strong> (the default), or after 90 days, 180 days or a year. Someone whose password has
+  run out is asked for a new one when they next sign in (written to the change log as PASSWORD_EXPIRED). Passwords
+  chosen before 2.10.1 count from the day ITAM was updated, so turning this on never signs everyone out at once.</li>
+<li><strong>Lock the account after</strong> 3, 5 (the default) or 10 wrong passwords, <strong>Locked for</strong> 5, 15 (the default), 30 or
+  60 minutes.</li>
+</ul>
+<p>Press <strong>Save password rules</strong>. New rules apply the next time someone chooses a password: existing passwords keep
+working until they run out. The sign-in page and the password boxes show the rule in force.</p>
+<p>The National Cyber Security Centre (NCSC) advises long passwords and no expiry unless a password may have been seen
+by someone else. Two-step sign-in protects an account far more than a password change does.</p>
+<h3 id="signed-in-now">Signed in now</h3>
+<p><strong>Settings → Users &amp; Auth → Sign-in security → Signed in now</strong> (administrators who see every school) lists every browser signed in to
+ITAM: the person, the browser (for example <strong>Edge on Windows</strong> or <strong>Safari on iPhone</strong>), where (<strong>This PC</strong>, or the
+address of the computer on your network), when they signed in and when they last used ITAM. Your own browser is
+marked <strong>This browser</strong>.</p>
+<ul>
+<li><strong>Sign out</strong> ends that browser's sign-in straight away, for example for a lost laptop or someone who has left.
+  The person must sign in again there.</li>
+<li><strong>Sign out everyone else</strong> ends every other sign-in, everyone's, and keeps only yours.</li>
+</ul>
+<p>Each sign-out is written to the change log. A browser drops off the list when it signs out, after the
+<a href="#automatic-sign-out">automatic sign-out</a> time without use, when the person's password changes or when their account
+is disabled.</p>
 <h3 id="automatic-sign-out">Automatic sign-out</h3>
-<p><strong>Settings → Server &amp; Access → Automatic sign-out</strong>: after 15 or 30 minutes (the default), or 1, 2, 4 or 8 hours
+<p><strong>Settings → Users &amp; Auth → Sign-in security → Automatic sign-out</strong>: after 15 or 30 minutes (the default), or 1, 2, 4 or 8 hours
 without using ITAM, everyone is signed out, so a window left open on an empty desk does not stay signed in.
 <strong>Never</strong> is possible but not advised when ITAM is shared on the network. Press <strong>Save</strong> to apply.</p>
 <p>Background updates of an open page (the alert bell, scan progress) do not count as using ITAM. Closing and opening
@@ -610,7 +666,7 @@ Microsoft's own page, so ITAM never sees the password, and two-step sign-in, PIN
 <p>If you already use an app registration for something else (for example OneDrive in another program), create
 a separate one for ITAM, so changes for ITAM cannot affect the other program.</p>
 </blockquote>
-<p><strong>In ITAM</strong> (Users &amp; Auth → Microsoft Sign-In):
+<p><strong>In ITAM</strong> (Users &amp; Auth → Microsoft &amp; Google sign-in → Microsoft Sign-In):
 1. <strong>Azure Application (Client) ID</strong>: paste the ID.
 2. <strong>Directory (Tenant) ID</strong>:
    - <code>common</code> to allow personal and work accounts, or
@@ -634,7 +690,7 @@ verification and passkeys work.</p>
 3. Go to <strong>Credentials → Create credentials → OAuth client ID</strong>, type <strong>Desktop app</strong>. No redirect address needs
    registering for this type.
 4. Copy the client ID and client secret.</p>
-<p><strong>In ITAM</strong> (Users &amp; Auth → Google Sign-In):
+<p><strong>In ITAM</strong> (Users &amp; Auth → Microsoft &amp; Google sign-in → Google Sign-In):
 1. Paste the <strong>Google Client ID</strong> and <strong>Client Secret</strong>. If you set up the Google Workspace link first, these
    are already filled in.
 2. Press <strong>Save Google Sign-In</strong>.
@@ -655,11 +711,14 @@ administrators can change the settings but cannot remove them.</p>
 1. On the sign-in page, press <strong>Ctrl + Shift + Alt + R</strong>, or click the logo five times quickly.
 2. Enter the recovery key.
 3. <code>admin</code> gets a one-time password, which must be changed at the next sign-in. Everyone else is signed out.</p>
-<p>To set a new recovery key: <strong>Settings → Users &amp; Auth → Update Recovery Key</strong>.</p>
+<p>To set a new recovery key: <strong>Settings → Users &amp; Auth → Sign-in security → Update Recovery Key</strong>.</p>
 <hr />
 <h2 id="backups">Backups</h2>
 <p><strong>Settings → Backups &amp; Storage</strong></p>
 <figure><img alt="" src="images/12-backups.png" loading="lazy" /><figcaption class="figure-caption">Settings: Backups &amp; Storage</figcaption></figure>
+<p>The tab has three parts, chosen with the buttons along the top: <strong>Backups</strong> (the folder, the schedule, <strong>Create Full
+Database Backup</strong> and the list of backups), <strong>Encrypted copies</strong> and <strong>Restore</strong> (restore to a date, restore tests and
+the database file's place and size).</p>
 <ol>
 <li><strong>Backup Target Directory / Location</strong>: choose a folder, ideally on another drive, a NAS or a synced folder.</li>
 <li><strong>Automated Backup Schedule</strong>: Daily, Weekly or Monthly at a set time. Backups run while ITAM is running.
@@ -783,6 +842,10 @@ notes, and these:</p>
 <p>ITAM can scan your own networks and find devices without installing anything on them.
 <strong>Settings → Network Scans</strong></p>
 <figure><img alt="" src="images/10-discovery.png" loading="lazy" /><figcaption class="figure-caption">Settings: Discovery</figcaption></figure>
+<p><strong>Scan my network</strong> and <strong>Scan all networks</strong> stay at the top. Below them, four parts are chosen with the buttons:
+<strong>Devices found</strong> (every kept scan and <strong>Review &amp; Import to Inventory</strong>), <strong>Networks</strong> (your networks and SNMP),
+<strong>Logins</strong> (the Windows, SSH and other logins scans use) and <strong>Scan settings</strong> (<strong>Turn on network scans</strong>, importing
+new devices automatically, the other options and, for a trust, each school's scan schedule).</p>
 <h3 id="quick-start-scan-my-network">Quick start: Scan my network</h3>
 <p>Press <strong>Scan my network</strong>. You do not need to know your address ranges:</p>
 <ul>
@@ -1223,7 +1286,7 @@ details; assets and licences already imported stay. It does <strong>not</strong>
 too, use <strong>Clear Google Sign-In</strong> in Users &amp; Auth.</p>
 <hr />
 <h2 id="hardware-models-and-lifecycle">Hardware models and lifecycle</h2>
-<p><strong>Settings → Hardware &amp; Logs → Hardware Models</strong> lists every make and model with its dates. Every asset of a
+<p><strong>Settings → Hardware &amp; Logs → Hardware models</strong> lists every make and model with its dates. Every asset of a
 model shows that model's dates.</p>
 <table>
 <thead>
@@ -1314,7 +1377,7 @@ bulletin.</p>
   they came from), failed sign-ins, sign-outs, settings and imports. Filter it by person, or choose <strong>Sign-ins and
   sign-outs</strong>.</li>
 </ul>
-<p><strong>Settings → Hardware &amp; Logs</strong>:</p>
+<p><strong>Settings → Hardware &amp; Logs → Change log &amp; history</strong>:</p>
 <ul>
 <li><strong>Keep asset history</strong>: 1, 2 (the default) or 5 years, or forever. Older history is removed once a day. It is kept
   apart from the change log, so trimming the log never removes it.</li>
@@ -1352,6 +1415,6 @@ blank means the purchase cost. The currency is the one chosen on the Software Li
   typing <code>RESET</code>. A full backup is made first.</p>
 <div class="pager"><a href="01-Getting-Started.html">&larr; 1. Getting Started</a><a href="03-User-Guide.html">3. User Guide &rarr;</a></div>
 </main>
-<footer>ITAM 2.10.0 · Download version · CJW Apps · support@cjw-apps.com · cjw-apps.com</footer>
+<footer>ITAM 2.10.1 · Download version · CJW Apps · support@cjw-apps.com · cjw-apps.com</footer>
 </body>
 </html>

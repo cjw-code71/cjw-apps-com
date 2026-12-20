@@ -134,8 +134,14 @@ your role in <strong>Settings → Users &amp; Auth</strong> (see <a href="02-Ins
 <p><strong>"This needs the Editor role or higher" / "This needs the Administrator role"</strong>
 The same: the action needs a higher role.</p>
 <p><strong>"Locked" after wrong passwords</strong>
-Five wrong passwords lock that username for 15 minutes; twenty from one address lock the address. Wait, or
-ask an administrator to <strong>Reset PW</strong>: a reset also lifts the lock.</p>
+Wrong passwords lock that username for a while: five wrong passwords and 15 minutes unless an administrator
+changed this in <strong>Settings → Users &amp; Auth → Sign-in security → Password rules</strong>. Twenty or more from one address lock the address.
+Wait, or ask an administrator to <strong>Reset PW</strong>: a reset also lifts the lock.</p>
+<p><strong>Asked for a new password at sign-in</strong>
+The password rules say passwords run out after a number of days. Choose a new one that follows the rule shown.</p>
+<p><strong>Signed out without doing anything</strong>
+An administrator may have signed your browser out in <strong>Signed in now</strong>, your password may have been changed, or
+nothing was done for longer than the automatic sign-out allows. Sign in again.</p>
 <p><strong>The <code>admin</code> password is forgotten</strong>
 On the sign-in page, press <strong>Ctrl + Shift + Alt + R</strong> (or click the logo five times) and enter the Master
 Recovery Key. Without the key there is no way back in except restoring a backup.</p>
@@ -193,12 +199,12 @@ Recovery Key. Without the key there is no way back in except restoring a backup.
 </tbody>
 </table>
 <p><strong>"This Microsoft account has not been added to ITAM"</strong>
-In invite-only mode, an administrator must add the address under <strong>Users &amp; Auth → Add Microsoft Account</strong>.</p>
+In invite-only mode, an administrator must add the address under <strong>Users &amp; Auth → Users → + Add a person → Add Microsoft Account</strong>.</p>
 <p><strong>Using an existing app registration broke another program</strong>
 Create a separate app registration for ITAM, and change the old one back.</p>
 <h2 id="sign-in-with-google">Sign in with Google</h2>
 <p><strong>"This Google account has not been added to ITAM"</strong>
-Add the address under <strong>Users &amp; Auth → Add Google Account</strong>. Google sign-in is invite-only.</p>
+Add the address under <strong>Users &amp; Auth → Users → + Add a person → Add Google Account</strong>. Google sign-in is invite-only.</p>
 <p><strong>"Google did not confirm this account's e-mail address"</strong>
 The account's address is not verified with Google. Verify it in the Google account settings, or use another
 account.</p>
@@ -257,7 +263,7 @@ your organisation picked at the top), then create the project with your domain a
 Removing a sign-in method or a device link is reserved for the built-in <code>admin</code> account. Sign in as <code>admin</code>.</p>
 <h2 id="network-discovery">Network discovery</h2>
 <p><strong>"Discovery is dormant"</strong> or nothing is scanned
-Tick <strong>Turn on network scans</strong> (Settings → Network Scans).</p>
+Tick <strong>Turn on network scans</strong> (Settings → Network Scans → Scan settings).</p>
 <p><strong>A network cannot be added</strong>
 Only private ranges of /24 or smaller are allowed, for example <code>192.168.1.0/24</code>. Split bigger networks into
 several.</p>
@@ -281,7 +287,7 @@ its read-only community string (or its line in the SNMPv3 file), and allow UDP 1
 With Intune or Google Workspace linked, devices they manage are left out on purpose. The scan result says how
 many were skipped. Untick <strong>Skip devices ... already reports</strong> (under <strong>More options</strong>) to include them.</p>
 <p><strong>A phone or laptop answers ping but the scan does not find it</strong>
-Phones save power on Wi-Fi and often miss the first ping. Keep <strong>Wake devices first</strong> on (Settings → Network Scans → More options).</p>
+Phones save power on Wi-Fi and often miss the first ping. Keep <strong>Wake devices first</strong> on (Settings → Network Scans → Scan settings → More options).</p>
 <p><strong>A phone is found again as a new device after every scan</strong>
 It uses a private Wi-Fi MAC that nothing else knows. Press <strong>Same as…</strong> on it in the review and choose its
 asset; later scans recognise it.</p>
@@ -406,7 +412,7 @@ The day after its end date ITAM is the free version again. Nothing is deleted: e
 everything comes back at once.</p>
 <p><strong>I was signed out while working</strong>
 ITAM signs everybody out after 30 minutes without mouse or keyboard use. An administrator can change the time, or
-choose Never, in <strong>Settings → Server &amp; Access → Automatic sign-out</strong>.</p>
+choose Never, in <strong>Settings → Users &amp; Auth → Sign-in security → Automatic sign-out</strong>.</p>
 <p><strong>I have to sign in every time I reopen the window</strong>
 ITAM keeps you signed in when its window is closed and opened again, until the automatic sign-out time has passed.
 ITAM's own window uses its own Edge profile, apart from your normal browsing, so your browser's settings and
@@ -440,6 +446,6 @@ Please include:
 Remove anything private first; ITAM never writes passwords to it.</p>
 <div class="pager"><a href="03-User-Guide.html">&larr; 3. User Guide</a><span></span></div>
 </main>
-<footer>ITAM 2.10.0 · Download version · CJW Apps · support@cjw-apps.com · cjw-apps.com</footer>
+<footer>ITAM 2.10.1 · Download version · CJW Apps · support@cjw-apps.com · cjw-apps.com</footer>
 </body>
 </html>

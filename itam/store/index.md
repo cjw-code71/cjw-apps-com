@@ -69,7 +69,17 @@ Press a picture to see it full size.
   <div class="callout"><strong>Your data stays on your PC</strong><p>No ITAM account and no cloud of ours. Back it up to any folder you choose.</p></div>
 </div>
 
-## New in version 2.10.0
+## New in version 2.10.1
+
+- **Signed in now:** administrators see every browser signed in to ITAM (who, which browser, where and when) and
+  can sign one out straight away, for example a lost laptop, or sign out everyone else.
+- **Password rules:** choose the shortest password (8 to 16 characters), whether a capital letter, a number and a
+  special character are needed, an optional expiry, and how many wrong passwords lock an account and for how long.
+- **Shared PCs:** the sign-in page no longer offers a list of earlier usernames, and both boxes start empty each time.
+- **Tidier Settings:** Users & Auth, Network Scans, Hardware & Logs, Backups & Storage and Integrations are split
+  into parts, with **Find a user** to search by name, username or e-mail address.
+
+### Also new in 2.10.0
 
 - **Your own dashboard:** choose what the main page shows from widgets for servers, warranties, support,
   replacements due, renewals, assets by type, status or location, recent changes, stocktakes, spend, Data Check,

@@ -19,7 +19,7 @@ assets). To try everything first, get a **free 30-day demo key** for the
 edition you want (Pro, Education or Education Trust), sent to you straight
 away.
 
-<p><a class="btn" href="{{ site.key_service }}/download/itam">Download ITAM 2.10.0 (ZIP, about 22 MB)</a>
+<p><a class="btn" href="{{ site.key_service }}/download/itam">Download ITAM 2.10.1 (ZIP, about 22 MB)</a>
 <a class="btn ghost" href="demo.html">Get a free 30-day demo key</a>
 {% if site.paddle.env == "production" %}<a class="btn ghost" href="buy.html">Buy a licence key</a>{% endif %}</p>
 
@@ -76,7 +76,19 @@ schools £549.
   <div class="callout"><strong>Your data stays on your PC</strong><p>No ITAM account and no cloud of ours: your email is only used to send your key. Back it up to any folder you choose.</p></div>
 </div>
 
-## New in version 2.10.0
+## New in version 2.10.1
+
+- **Signed in now:** administrators see every browser signed in to ITAM (who, which browser, where and when) and
+  can sign one out straight away, for example a lost laptop, or sign out everyone else.
+- **Password rules:** choose the shortest password (8 to 16 characters), whether a capital letter, a number and a
+  special character are needed, an optional expiry, and how many wrong passwords lock an account and for how long.
+- **Shared PCs:** the sign-in page no longer offers a list of earlier usernames, and both boxes start empty each time.
+- **Tidier Settings:** Users & Auth, Network Scans, Hardware & Logs, Backups & Storage and Integrations are split
+  into parts, with **Find a user** to search by name, username or e-mail address.
+- **New version notice:** administrators see a banner when a new version is out, with What's new and a Download
+  button, and **About › Updates** has **Check for updates**. Nothing is sent to CJW Apps.
+
+### Also new in 2.10.0
 
 - **DfE standards report (schools and trusts):** eight checks against the DfE digital and technology standards,
   each marked Act now, Plan for it or Nothing to act on, with the assets or contracts behind it. Download a PDF for
