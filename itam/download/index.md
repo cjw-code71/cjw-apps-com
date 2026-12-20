@@ -20,7 +20,7 @@ edition you want (Pro, Education or Education Trust), sent to you straight
 away.
 
 <p><a class="btn" href="{{ site.key_service }}/download/itam">Download ITAM 2.10.1 (ZIP, about 22 MB)</a>
-<a class="btn ghost" href="demo.html">Get a free 30-day demo key</a>
+<a class="btn ghost" href="demo.html">Try every feature free for 30 days</a>
 {% if site.paddle.env == "production" %}<a class="btn ghost" href="buy.html">Buy a licence key</a>{% endif %}</p>
 
 <p style="color:var(--muted)">For Windows 10 and 11. Extract the ZIP to a folder (for example
@@ -161,7 +161,7 @@ schools £549.
 - **When a key ends:** ITAM goes back to the free version. Nothing is
   deleted: all your data stays viewable and exportable.
 
-<p><a class="btn" href="demo.html">Get a free 30-day demo key</a>
+<p><a class="btn" href="demo.html">Try every feature free for 30 days</a>
 {% if site.paddle.env == "production" %}<a class="btn ghost" href="buy.html">Buy a licence</a>{% endif %}</p>
 
 For data protection officers: [how ITAM handles personal data](../data-protection.html).

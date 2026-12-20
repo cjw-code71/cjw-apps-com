@@ -78,7 +78,7 @@ the Pro, Education and Education Trust editions are a yearly licence key.
 Try everything first with a free 30-day demo key for any edition.
 
 <p><a class="btn" href="download/">Download ITAM</a>
-<a class="btn ghost" href="download/demo.html">Get a free demo key</a>
+<a class="btn ghost" href="download/demo.html">Try every feature free for 30 days</a>
 <a class="btn ghost" href="download/">Editions and prices</a>
 <a class="btn ghost" href="download/guides/">Guides</a>
 <a class="btn ghost" href="dfe-fact-sheet.pdf">Schools fact sheet (PDF)</a></p>
