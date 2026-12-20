@@ -205,4 +205,6 @@ exportable.</p>
 The Download version has its [own guides](guides/): installing it,
 running it as a Windows service, licence keys, and schools and trusts.
 
+{% include listed-on.html %}
+
 [ITAM](../) · [Microsoft Store version](../store/) · [ITAM privacy policy](../privacy.html) · [Support](../../support.html) · [Contact](../../contact.html)

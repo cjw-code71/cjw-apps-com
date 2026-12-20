@@ -121,4 +121,6 @@ Try everything first with a free 30-day demo key for any edition.
 - Share it with colleagues on your network over HTTPS.
 - A change log, automatic sign-out and scheduled backups.
 
+{% include listed-on.html %}
+
 [Microsoft Store version](store/) · [Download version](download/) · [ITAM privacy policy](privacy.html) · [Support](../support.html) · [Contact](../contact.html)

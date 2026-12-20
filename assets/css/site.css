@@ -178,3 +178,9 @@ tr:last-child td { border-bottom: 0; }
 .store-badge { display: inline-flex; line-height: 0; border-radius: 8px; }
 .store-badge img { height: 44px; width: auto; }
 .store-badge:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* "Listed on" directory badges (ITAM pages) */
+.listed-on { margin: 2.5rem 0 1.5rem; text-align: center; }
+.listed-on-title { margin: 0 0 .75rem; font-size: .85rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.listed-on-badges { display: flex; flex-wrap: wrap; gap: 1.25rem; justify-content: center; align-items: center; }
+.listed-on-badges img { display: block; width: 125px; height: auto; }
