@@ -19,7 +19,7 @@ assets). To try everything first, get a **free 30-day demo key** for the
 edition you want (Pro, Education or Education Trust), sent to you straight
 away.
 
-<p><a class="btn" href="{{ site.key_service }}/download/itam">Download ITAM 2.10.1 (ZIP, about 22 MB)</a>
+<p><a class="btn" href="{{ site.key_service }}/download/itam">Download ITAM 2.12.0 (ZIP, about 23 MB)</a>
 <a class="btn ghost" href="demo.html">Try every feature free for 30 days</a>
 {% if site.paddle.env == "production" %}<a class="btn ghost" href="buy.html">Buy a licence key</a>{% endif %}</p>
 
@@ -61,7 +61,7 @@ Press a picture to see it full size.
 | Edition | For | What it adds | Price a year (ex VAT) |
 |---|---|---|---|
 | **Free** | Anyone | Up to 50 assets, with no key and no sign-up | Free |
-| **Pro** | SMEs | No asset limit, Microsoft Intune and Google Workspace imports, stocktakes, photos and files, disposal records, PDF reports, monthly lifecycle date updates | £454.99 |
+| **Pro** | SMEs | No asset limit, Microsoft Intune and Google Workspace imports, stocktakes, photos and files, disposal records, PDF reports, email alerts, monthly lifecycle date updates | £454.99 |
 | **Education** | One school | Pro, plus who has each device: staff, and pupils (name, year and class only, school-owned devices), loans with due dates, and the [DfE standards report](../dfe-standards.html) for the termly review and governors | £249 |
 | **Education Trust** | A multi-academy trust | Education for several schools in one ITAM: each school's own buildings and rooms, staff who see only their own school, transfers between schools, schools joining and leaving, and Finance by school | £349 for 2 schools, then £100 for each extra school |
 
@@ -76,7 +76,24 @@ schools £549.
   <div class="callout"><strong>Your data stays on your PC</strong><p>No ITAM account and no cloud of ours: your email is only used to send your key. Back it up to any folder you choose.</p></div>
 </div>
 
-## New in version 2.10.1
+## New in version 2.12.0
+
+- **Renewal calendar:** warranties, licence and contract renewals, last days to give notice, support end dates and
+  replacements in one list, soonest first, with a download for Outlook or Google Calendar.
+- **Security certificates:** ITAM checks the certificates of your web sites, mail servers and network devices every
+  day and warns you before they end. Network scans offer the ones they find.
+- **Email alerts (Pro and Education editions):** daily reminders and a weekly calendar for the people you choose, sent through your own
+  mail server, Microsoft 365 or Outlook on the PC. Education editions also
+  get reminders of loans due back.
+- **Accessibility options** on the sign-in page and in the side menu, saved for each person: text size, high contrast,
+  bigger buttons and spacing, less movement, underlined links and Read aloud under the mouse. ITAM also works better
+  with a keyboard and with screen readers, and text and buttons have stronger colours.
+- **Automatic sign-out:** a warning with **Stay signed in** for the last minute, and it can now also be after 5 or 10
+  minutes.
+- **Security and reliability fixes**, including for SNMPv3 network scans.
+- **Try every feature free for 30 days** is now also in **About › Licence** while no key is entered.
+
+### Also new in 2.10.1
 
 - **Signed in now:** administrators see every browser signed in to ITAM (who, which browser, where and when) and
   can sign one out straight away, for example a lost laptop, or sign out everyone else.

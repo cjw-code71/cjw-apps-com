@@ -91,6 +91,7 @@ use the same dates; CSV files write them <code>2027-12-31</code>.</p>
 <li><a href="#disposal">Disposal</a> (Pro)</li>
 <li><a href="#software-licences">Software licences</a></li>
 <li><a href="#finance">Finance</a></li>
+<li><a href="#renewal-calendar">Renewal calendar</a></li>
 <li><a href="#transfers-between-schools">Transfers between schools</a> (trust)</li>
 <li><a href="#alerts-and-messages">Alerts and messages</a></li>
 <li><a href="#importing-and-exporting">Importing and exporting</a></li>
@@ -112,8 +113,26 @@ use the same dates; CSV files write them <code>2027-12-31</code>.</p>
 <p><strong>ITAM icon near the clock</strong> (on the PC that runs ITAM): shows that ITAM is running, even with its window closed.
 Click it, or right-click and choose <strong>Open ITAM</strong>, to open the window again. <strong>Quit ITAM</strong> stops the program (it asks
 first, because it also stops for anybody using it over the network).</p>
-<p><strong>Automatic sign-out</strong>: after 30 minutes without using ITAM you are signed out, and the sign-in page says why. An
-administrator can change the time in <strong>Settings → Server &amp; Access</strong>.</p>
+<p><strong>Accessibility options</strong> (the round button at the bottom right of the sign-in page, or at the bottom of the side menu):
+- text size, from 80% to 150%;
+- <strong>High contrast</strong>: black on white (white on black in the dark theme), with stronger lines;
+- <strong>Bigger buttons and spacing</strong>;
+- <strong>Less movement</strong>: no sliding or fading. ITAM also does this when Windows is set to show fewer animations;
+- <strong>Underline links</strong>;
+- <strong>Read aloud under the mouse</strong>: rest the mouse on something, or move to it with Tab, and ITAM reads it out. Press Ctrl
+  to stop. Passwords, keys and codes are never read out, in boxes or on the screen. ITAM makes the speech itself with the
+  voice chosen in Windows (Settings, Time and language, Speech; an English one, as ITAM's screens are in English) and
+  plays it like any other sound, so it follows your Windows sound settings, and nothing on the screen is sent anywhere. <strong>Test the voice</strong> in the same panel says one sentence and shows what happened. In a
+  browser other than ITAM's own window, click or press a key once after a page loads: browsers ask for that. Leave it
+  off if you use Narrator or another screen reader, or both will talk at once.</p>
+<p>Each change shows straight away, and <strong>Back to normal</strong> undoes them all. They are saved to your account, so they follow
+you to other PCs. What you choose on the sign-in page is kept in that browser, and saved to your account when you sign
+in if it has none saved yet. On a shared PC the sign-in page shows the last choice made there.</p>
+<figure><img alt="" src="images/22-accessibility-options.png" loading="lazy" /><figcaption class="figure-caption">The accessibility options, opened from the bottom of the side menu</figcaption></figure>
+<p>Everything can be used from the keyboard: Tab and Shift+Tab to move, Enter or Space to press, Esc to close a window.</p>
+<p><strong>Automatic sign-out</strong>: after 30 minutes without using ITAM you are signed out, and the sign-in page says why. A
+warning shows for the last 60 seconds: press <strong>Stay signed in</strong> to carry on. An administrator can change the time in
+<strong>Settings → Users &amp; Auth → Sign-in security</strong>.</p>
 <p><strong>Top bar</strong>
 - The <strong>alert bell</strong>.
 - <strong>Add Asset</strong>.
@@ -519,6 +538,58 @@ discontinued; current subscriptions are expected to carry on, so next year is a 
 in the year it was bought. The write-off is straight line from the purchase date; decommissioned assets count as fully
 written off. Everything comes from today's records, so fill in the purchase details (<strong>Edit together</strong> can do several
 assets at once).</p>
+<h2 id="renewal-calendar">Renewal calendar</h2>
+<p><strong>Renewal Calendar</strong> in the side menu lists every date coming up that someone has to act on, soonest first, in
+groups: the next 30 days, 31 to 60, 61 to 90 and 91 to 180 days, and anything that passed in the last 30 days.</p>
+<figure><img alt="" src="images/21-renewal-calendar.png" loading="lazy" /><figcaption class="figure-caption">The renewal calendar</figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>What happens</th>
+<th>Where the date comes from</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Renews or ends</strong></td>
+<td>A licence or contract's end date</td>
+</tr>
+<tr>
+<td><strong>Last day to give notice</strong></td>
+<td>The end date less the notice period, for one that renews by itself</td>
+</tr>
+<tr>
+<td><strong>Warranty ends</strong></td>
+<td>The asset's warranty end</td>
+</tr>
+<tr>
+<td><strong>Hardware end of support</strong></td>
+<td>The model's end of support</td>
+</tr>
+<tr>
+<td><strong>Operating system end of support</strong></td>
+<td>The operating system's end of support (or its extended updates)</td>
+</tr>
+<tr>
+<td><strong>Due for replacement</strong></td>
+<td>The asset's replace-by date</td>
+</tr>
+<tr>
+<td><strong>Certificate ends</strong></td>
+<td>A certificate on the <strong>Certificates</strong> list</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Show</strong> picks one kind of date; in a trust, <strong>School</strong> picks one school. You only see your own schools, and
+  costs only with <strong>Can see costs</strong>.</li>
+<li>Click a name to open the asset or the licences. Matching devices with the same date are one line, for example
+  <strong>600 × HP ProBook 440 G9</strong>: click it to see each device.</li>
+<li><strong>Download for Outlook or Google Calendar</strong> saves the dates as a calendar file: open it in Outlook, or import it
+  in Google Calendar (<strong>Settings → Import &amp; export</strong>). Each line becomes an all-day event. Download it again later
+  and import it to update the events; they are not doubled.</li>
+</ul>
+<p>ITAM Pro can also email these dates (see <strong>Email alerts</strong> in the Installation &amp; Configuration Guide).</p>
 <h2 id="transfers-between-schools">Transfers between schools</h2>
 <p>In a trust (ITAM Education Trust), an asset that moves to another school is <strong>transferred</strong>. It is a move of where the
 asset is, not of who owns it.</p>
@@ -544,6 +615,8 @@ many assets it received (In) and sent (Out) each month of the year you choose.</
 - licences that expire soon (amber), or within a week or already expired (red);
 - warranties that end within 30 days (amber), within a week (red), or ended in the last 30 days (amber); click the
   asset name to open it. Decommissioned assets are left out;
+- certificates on the <strong>Certificates</strong> list that end within 30 days (amber), within a week (red), or ended in the
+  last 30 days (red), for editors and administrators;
 - scheduled runs that left devices to review, each with a <strong>Review</strong> button: network discovery for editors
   and administrators, Intune and Google for administrators;
 - in a trust, transfers from other schools waiting for your school to receive (editors and administrators);
@@ -833,6 +906,7 @@ forever; 2 years at first).</li>
 <li>light, dark or Windows theme;</li>
 <li>font (<strong>Scan PC Fonts</strong> lists the fonts on your PC);</li>
 <li>text size (80–150%) and bold text;</li>
+<li>the accessibility options, the same as in the side menu;</li>
 <li>a live preview of your choices.</li>
 <li><strong>Your name</strong> in the top bar or <strong>Settings → Users &amp; Auth</strong>: your profile and <strong>Change My Local Password</strong>.
   You need your current password to change it. Microsoft and Google accounts change their password with
@@ -840,6 +914,6 @@ forever; 2 years at first).</li>
 </ul>
 <div class="pager"><a href="02-Installation-and-Configuration.html">&larr; 2. Installation &amp; Configuration</a><a href="04-Troubleshooting.html">4. Troubleshooting &rarr;</a></div>
 </main>
-<footer>ITAM 2.10.1 · Download version · CJW Apps · support@cjw-apps.com · cjw-apps.com</footer>
+<footer>ITAM 2.12.0 · Download version · CJW Apps · support@cjw-apps.com · cjw-apps.com</footer>
 </body>
 </html>

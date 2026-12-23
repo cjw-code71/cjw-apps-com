@@ -89,8 +89,9 @@ looks after. New to ITAM? Start with the <a href="01-Getting-Started.html">Getti
 <li><a href="#backups">Backups</a></li>
 <li><a href="#company-name-ci-types-and-dashboard-groups">Company name, CI types and dashboard groups</a></li>
 <li><a href="#software-licences">Software licences</a></li>
-<li><a href="#agentless-network-discovery">Agentless network discovery</a>: <a href="#4-kept-scans">Kept scans</a> · <a href="#networks-by-school-education-trust">By school</a> · <a href="#windows-logins-wmi">Windows logins</a> · <a href="#switches-routers-and-printers-snmp">SNMP</a> · <a href="#snmpv3-devices">SNMPv3</a> · <a href="#scanning-other-vlans">Scanning other VLANs</a> · <a href="#schedules">Schedules</a></li>
+<li><a href="#agentless-network-discovery">Agentless network discovery</a>: <a href="#4-kept-scans">Kept scans</a> · <a href="#networks-by-school-education-trust">By school</a> · <a href="#windows-logins-wmi">Windows logins</a> · <a href="#switches-routers-and-printers-snmp">SNMP</a> · <a href="#snmpv3-devices">SNMPv3</a> · <a href="#scanning-other-vlans">Scanning other VLANs</a> · <a href="#schedules">Schedules</a> · <a href="#certificates">Certificates</a></li>
 <li><a href="#microsoft-intune">Microsoft Intune</a> · <a href="#google-workspace">Google Workspace</a> · <a href="#more-than-one-link">More than one link</a> (ITAM Pro)</li>
+<li><a href="#email">Email</a>: how ITAM sends alerts</li>
 <li><a href="#hardware-models-and-lifecycle">Hardware models and lifecycle</a></li>
 <li><a href="#asset-history-and-the-change-log">Asset history and the change log</a></li>
 <li><a href="#finance-settings">Finance settings</a></li>
@@ -387,6 +388,12 @@ firewall between them.</p>
 <td>Recognising SQL Server, Oracle, MySQL, PostgreSQL, Redis and MongoDB servers and their versions</td>
 <td>No</td>
 </tr>
+<tr>
+<td>The ports on the <strong>Certificates</strong> list, and TCP 443 during scans</td>
+<td><strong>TLS</strong> handshake (STARTTLS on 25 and 587)</td>
+<td>Reading certificate end dates, about once a day</td>
+<td>No</td>
+</tr>
 </tbody>
 </table>
 <p><strong>On Windows PCs that ITAM should read</strong>, allow these built-in Windows Defender Firewall rules for the ITAM PC's
@@ -430,6 +437,16 @@ CJW Apps.</p>
 <td>Google Workspace</td>
 <td><code>accounts.google.com</code>, <code>oauth2.googleapis.com</code>, <code>admin.googleapis.com</code>, <code>cloudidentity.googleapis.com</code>, <code>licensing.googleapis.com</code></td>
 <td>Reading devices and licence counts (read-only)</td>
+</tr>
+<tr>
+<td>Email through Microsoft 365</td>
+<td><code>login.microsoftonline.com</code>, <code>graph.microsoft.com</code></td>
+<td>Sending alerts from your mailbox (Mail.Send)</td>
+</tr>
+<tr>
+<td>Email through your mail server</td>
+<td>Your mail server, <strong>TCP 587</strong>, <strong>465</strong> or <strong>25</strong></td>
+<td>Sending alerts (only the port you choose)</td>
 </tr>
 <tr>
 <td>Lifecycle updates (Pro)</td>
@@ -645,9 +662,11 @@ marked <strong>This browser</strong>.</p>
 <a href="#automatic-sign-out">automatic sign-out</a> time without use, when the person's password changes or when their account
 is disabled.</p>
 <h3 id="automatic-sign-out">Automatic sign-out</h3>
-<p><strong>Settings → Users &amp; Auth → Sign-in security → Automatic sign-out</strong>: after 15 or 30 minutes (the default), or 1, 2, 4 or 8 hours
+<p><strong>Settings → Users &amp; Auth → Sign-in security → Automatic sign-out</strong>: after 5, 10, 15 or 30 minutes (the default), or 1, 2, 4 or 8 hours
 without using ITAM, everyone is signed out, so a window left open on an empty desk does not stay signed in.
 <strong>Never</strong> is possible but not advised when ITAM is shared on the network. Press <strong>Save</strong> to apply.</p>
+<p>A warning shows for the last 60 seconds. Press <strong>Stay signed in</strong> (or Esc) to carry on where you were, or <strong>Sign out
+now</strong>. Using ITAM in one tab keeps its other tabs in the same browser signed in too.</p>
 <p>Background updates of an open page (the alert bell, scan progress) do not count as using ITAM. Closing and opening
 ITAM's own window within that time keeps you signed in.</p>
 <h3 id="sign-in-with-microsoft">Sign in with Microsoft</h3>
@@ -1123,6 +1142,60 @@ day; the main schedule then leaves it out. Choose <strong>With the main schedule
 for review". Runs happen while ITAM is running; a run missed while it was shut down happens once when it
 starts again. Every run is written to the change log.</p>
 <hr />
+<h3 id="certificates">Certificates</h3>
+<p>ITAM can warn you before a security (SSL/TLS) certificate ends, so a web site, mail server, Wi-Fi sign-in page or
+firewall page does not suddenly show a security warning. <strong>Settings → Network Scans → Certificates</strong> (administrators
+who see every school).</p>
+<ol>
+<li>Type a <strong>Name</strong> if you like (for example School web site), the <strong>Server name or address</strong> (for example
+   mail.yourschool.org.uk; a pasted web address works too) and the <strong>Port</strong>. In a trust, choose the <strong>School</strong>.</li>
+<li>Press <strong>Add and check</strong>. ITAM reads the certificate straight away and shows when it <strong>Ends</strong> and who it was
+   <strong>Issued by</strong>.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Port</th>
+<th>Use it for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>443</td>
+<td>A web page (most things)</td>
+</tr>
+<tr>
+<td>993</td>
+<td>Email collection (IMAP)</td>
+</tr>
+<tr>
+<td>465 or 587</td>
+<td>Sending email</td>
+</tr>
+<tr>
+<td>25</td>
+<td>A mail server receiving email</td>
+</tr>
+</tbody>
+</table>
+<figure><img alt="" src="images/24-certificates.png" loading="lazy" /><figcaption class="figure-caption">The Certificates list, soonest ending first</figcaption></figure>
+<p>ITAM checks every certificate on the list about once a day while it is running. <strong>Check now</strong> reads one straight
+away; <strong>Remove</strong> stops watching it. A certificate ending within 30 days shows on the bell (red in the last 7 days),
+and every end date is in the renewal calendar and <strong>Email alerts</strong> (tick <strong>Certificates</strong>). If a check fails (for
+example the server is off), ITAM keeps the last date it read and shows the problem under the name.</p>
+<p><strong>Found by network scans.</strong> When a network scan finds a device with a secure web page (port 443), it reads that
+certificate too, and any that are not on the list appear under <strong>Found by network scans</strong>. Press <strong>Watch</strong> to add
+one (it is named after the device), or <strong>Ignore</strong> so scans stop offering it. To stop scans reading certificates,
+untick <strong>Network scans read certificates on port 443 and offer them here</strong>.</p>
+<p>ITAM only reads the certificate the server offers when anything connects; it sends nothing else and needs no login.
+It still reads a certificate that is out of date, self-signed or for another name, and says <strong>Not trusted by
+Windows</strong> with the reason.</p>
+<blockquote>
+<p><strong>Antivirus and web filters.</strong> Some antivirus (for example Norton) and school web filters check secure
+connections by putting their own certificate in front of the real one. The list then says <strong>Read through</strong>
+followed by the product's name. They normally copy the real end date across, so the date is usually still right,
+but <strong>Issued by</strong> shows the product, not the real issuer.</p>
+</blockquote>
 <h2 id="microsoft-intune">Microsoft Intune</h2>
 <figure><img alt="" src="images/11-integrations-download.png" loading="lazy" /><figcaption class="figure-caption">Settings: Integrations</figcaption></figure>
 <p>Brings in the devices Intune manages (Windows, Mac, iPhone, iPad, Android). The link is read-only; nothing
@@ -1285,6 +1358,134 @@ new devices to cannot be deleted until you choose another school for the link.</
 details; assets and licences already imported stay. It does <strong>not</strong> remove Sign in with Google: to remove that
 too, use <strong>Clear Google Sign-In</strong> in Users &amp; Auth.</p>
 <hr />
+<h2 id="email">Email</h2>
+<p>ITAM can send email: alerts about warranties ending, renewals and cancel-by dates and unsupported operating
+systems, the renewal calendar and loan reminders. It sends through <strong>your own</strong> mail server or Microsoft 365, never
+through CJW Apps. <strong>Settings → Integrations → Email</strong> (administrators only).</p>
+<ol>
+<li>Under <strong>How ITAM sends email</strong>, choose <strong>Your mail server</strong>, <strong>Microsoft 365</strong> or <strong>Outlook on this PC</strong>.</li>
+<li>Type the <strong>From address</strong> (for example <code>itam@yourschool.org.uk</code>). <strong>From name</strong> is what people see (ITAM if
+   empty). <strong>Reply-to</strong> is optional: replies go there instead, for example your IT support mailbox.</li>
+<li>Fill in the details below, then press <strong>Save</strong>.</li>
+<li>Press <strong>Send a test email</strong>. It goes to your own address, or to the address you type beside the button. If it
+   fails, the reason shows in plain words.</li>
+</ol>
+<p>Choose <strong>Off</strong> to stop all email. The other details are kept for later.</p>
+<blockquote>
+<p><strong>The test says something "stopped the connection to the mail server"?</strong> Antivirus that reads secure or email
+connections is the usual cause (for example Norton's Web/Mail Shield, which stays on even with Auto-Protect and
+the firewall paused). In the antivirus, turn off its outgoing email or secure connection scanning, or add your mail
+server (for example <code>smtp.gmail.com</code>) as an exception. Microsoft 365 sending is not affected, as it goes through
+Microsoft Graph like any secure web page, and nor is <strong>Outlook on this PC</strong>.</p>
+</blockquote>
+<h3 id="your-mail-server">Your mail server</h3>
+<table>
+<thead>
+<tr>
+<th>Box</th>
+<th>What to type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Mail server</strong></td>
+<td>Its name, for example <code>smtp.yourschool.org.uk</code></td>
+</tr>
+<tr>
+<td><strong>Port</strong> and <strong>Security</strong></td>
+<td><strong>587</strong> with <strong>STARTTLS</strong> (most servers), <strong>465</strong> with <strong>TLS</strong>, or <strong>25</strong> with <strong>None</strong> for an internal relay that needs no login</td>
+</tr>
+<tr>
+<td><strong>User name</strong> and <strong>Password</strong></td>
+<td>The mailbox's login. Leave both empty for a relay that needs no login</td>
+</tr>
+</tbody>
+</table>
+<p>For Google Workspace use <code>smtp.gmail.com</code>, port 587, STARTTLS, and an
+<a href="https://support.google.com/accounts/answer/185833">app password</a> (or Google's SMTP relay service).</p>
+<h3 id="outlook-on-this-pc">Outlook on this PC</h3>
+<p>For ITAM on a single PC (starters and small organisations): ITAM hands each email to <strong>classic Outlook</strong> (the
+Outlook in Microsoft Office) on the same PC, and Outlook sends it from its own account, whoever provides it. There
+is no server, password or app to set up in ITAM, and sent emails show in Outlook's <strong>Sent Items</strong>.</p>
+<ul>
+<li>Leave <strong>From address</strong> empty to send from Outlook's main account, or type another account set up in Outlook.</li>
+<li>Outlook must be set up for the Windows user that runs ITAM. If Outlook is closed, ITAM opens it in the
+  background; keep Outlook open if emails stay in the <strong>Outbox</strong>.</li>
+<li>The <strong>new Outlook</strong> and the Windows <strong>Mail</strong> app cannot be used: other programs cannot send through them.</li>
+<li>If Outlook asks <strong>A program is trying to send email</strong>, check Windows shows your antivirus as up to date
+  (<strong>File → Options → Trust Center → Trust Center Settings → Programmatic Access</strong> in Outlook).</li>
+<li>For ITAM on a server that several people open, use <strong>Your mail server</strong> or <strong>Microsoft 365</strong> instead.</li>
+</ul>
+<h3 id="microsoft-365">Microsoft 365</h3>
+<p>Microsoft is switching off password logins to its mail servers (SMTP AUTH), so ITAM sends through Microsoft Graph
+instead.</p>
+<ol>
+<li>In the <strong>Entra admin center</strong>, open your app registration: the Intune one is fine, or make a new one.</li>
+<li><strong>API permissions → Add a permission → Microsoft Graph → Application permissions</strong>, tick <strong>Mail.Send</strong>, then
+   <strong>Grant admin consent</strong>.</li>
+<li>In ITAM, tick <strong>Use the same app as Intune</strong> (shown when Intune is connected), or type the app's
+   <strong>Directory (tenant) ID</strong>, <strong>Application (client) ID</strong> and <strong>Client secret</strong>.</li>
+<li>The <strong>From address</strong> must have a mailbox. A shared mailbox (no licence needed) is a good choice.</li>
+</ol>
+<blockquote>
+<p><strong>Limit the app to one mailbox.</strong> On its own, Mail.Send lets the app send as anyone in your organisation. In
+Exchange Online PowerShell, an application access policy limits it to ITAM's mailbox:</p>
+<p><code>New-ApplicationAccessPolicy -AppId &lt;Application (client) ID&gt; -PolicyScopeGroupId itam@yourschool.org.uk -AccessRight RestrictAccess -Description "ITAM sends only as this mailbox"</code></p>
+</blockquote>
+<p>Passwords and client secrets are encrypted on the ITAM PC, never shown again, and never put in the change log or a
+support bundle. Each change and each test email is in the change log, without the secret.</p>
+<h3 id="email-alerts">Email alerts</h3>
+<blockquote>
+<p><strong>ITAM Pro.</strong> Email alerts are part of ITAM Pro (or its 30-day free trial). The free version still shows every date
+on the bell and in the renewal calendar.</p>
+</blockquote>
+<p>Choose who gets emails about dates coming up. <strong>Settings → Integrations → Email</strong>, then <strong>Email alerts</strong> under the
+email settings.</p>
+<ol>
+<li>Press <strong>+ An ITAM user</strong> and choose a person (they need an email address in <strong>Users &amp; Auth</strong>), or
+   <strong>+ Another address</strong> for a shared mailbox such as IT support. In a trust you can choose one school for an address.</li>
+<li>Tick the kinds of date: <strong>Renewals</strong>, <strong>Notice dates</strong> (the last day to cancel), <strong>Warranties</strong>, <strong>Hardware
+   support</strong>, <strong>Operating system support</strong>, <strong>Replacements</strong> and <strong>Certificates</strong>. Education editions also have
+   <strong>Loans</strong>.</li>
+<li>Tick <strong>Daily alerts</strong>, <strong>Weekly calendar</strong>, or both.</li>
+<li>Choose when <strong>Daily alerts remind</strong> (for example 30 and 7 days before, and on the day) and the day for the
+   <strong>Weekly calendar</strong>, then press <strong>Save alerts</strong>.</li>
+</ol>
+<figure><img alt="" src="images/23-email-alerts.png" loading="lazy" /><figcaption class="figure-caption">Email alerts: who gets which alerts</figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>Email</th>
+<th>What it holds</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Daily alerts</strong></td>
+<td>Only the dates that reach a reminder point that day</td>
+<td>On days when something does; nothing is sent otherwise</td>
+</tr>
+<tr>
+<td><strong>Weekly calendar</strong></td>
+<td>Everything in the next 30, 60, 90 and 180 days, and what passed in the last 30 days</td>
+<td>On the chosen day each week</td>
+</tr>
+</tbody>
+</table>
+<p>An ITAM user gets only their own schools, and costs only if they have <strong>Can see costs</strong>. Another address never
+gets costs. Matching devices with the same date are one line, for example <strong>600 × HP ProBook 440 G9</strong>, with the first
+few names beside it; the <strong>Renewal Calendar</strong> lists them all.</p>
+<p><strong>Loans</strong> (Education editions): the daily alerts list loans due back tomorrow and today, and loans that went overdue
+yesterday; the weekly calendar lists every loan still overdue. Borrowers are not emailed: ITAM keeps no email
+address for them. An ITAM user's email names who has each device (as they can see in ITAM); another address gets
+only Staff or Pupil, so pupils' names never leave ITAM by email. <strong>Preview daily</strong> and <strong>Preview weekly</strong> show what a line would get today without sending it;
+<strong>Send the weekly calendar now</strong> sends it straight away.</p>
+<p>ITAM sends the alerts by itself while it is running: the daily alerts once a day from 07:00, and the weekly
+calendar on its day. If the ITAM PC was off, it catches up when it next starts (reminders missed in the last week,
+and a weekly calendar that was due). Nobody gets the same email twice. If one person's email fails, ITAM tries that
+person again an hour later and the others are not affected. <strong>Send due alerts now</strong> sends what is due straight away. The last automatic send is shown under
+the list, and each one is in the change log.</p>
 <h2 id="hardware-models-and-lifecycle">Hardware models and lifecycle</h2>
 <p><strong>Settings → Hardware &amp; Logs → Hardware models</strong> lists every make and model with its dates. Every asset of a
 model shows that model's dates.</p>
@@ -1415,6 +1616,6 @@ blank means the purchase cost. The currency is the one chosen on the Software Li
   typing <code>RESET</code>. A full backup is made first.</p>
 <div class="pager"><a href="01-Getting-Started.html">&larr; 1. Getting Started</a><a href="03-User-Guide.html">3. User Guide &rarr;</a></div>
 </main>
-<footer>ITAM 2.10.1 · Download version · CJW Apps · support@cjw-apps.com · cjw-apps.com</footer>
+<footer>ITAM 2.12.0 · Download version · CJW Apps · support@cjw-apps.com · cjw-apps.com</footer>
 </body>
 </html>

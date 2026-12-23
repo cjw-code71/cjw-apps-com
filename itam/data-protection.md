@@ -7,7 +7,7 @@ description: How ITAM handles personal data under UK GDPR, for data protection o
 
 # ITAM — Data protection
 
-*CJW Apps · Last updated 1 December 2026*
+*CJW Apps · Last updated 23 December 2026*
 
 For data protection officers in schools, multi-academy trusts and
 businesses. In short: **ITAM runs on your own server and your data never
@@ -44,7 +44,7 @@ ever.
   can also use your Microsoft or Google accounts.
 - Staff in a trust can be limited to their own school, and costs can be
   hidden from people who do not need them.
-- Saved network logins and the Microsoft and Google keys are encrypted
+- Saved network and email logins and the Microsoft and Google keys are encrypted
   with Windows' own data protection.
 - Failed sign-ins lock the account for a while, and idle sessions sign
   out by themselves.
@@ -60,6 +60,18 @@ ITAM only contacts an outside service when an administrator sets it up:
 - **Lifecycle updates** (ITAM Pro and above): once a month ITAM downloads
   a signed list of hardware models' support dates from cjw-apps.com.
   Nothing about you or your devices is sent.
+- **Your own email service**, if an administrator switches on email
+  alerts. ITAM sends them through your mail server, Microsoft 365 or
+  Outlook on the PC, never through CJW Apps. They hold asset, licence and
+  contract names and dates. In Education editions, loan reminders name
+  the person who has a device only when they go to someone who signs in to
+  ITAM and can already see it; any other address gets only Staff or Pupil.
+- **Servers on your certificates list**: ITAM reads the security
+  certificate each one shows to anyone who connects.
+- **Version and licence notices** (Download version only): about once a
+  day ITAM downloads the newest version number and a list of cancelled
+  licence keys from cjw-apps.com. Nothing about you or your devices is
+  sent.
 - **Microsoft Store** (Store version only), to check whether ITAM Pro is
   active.
 

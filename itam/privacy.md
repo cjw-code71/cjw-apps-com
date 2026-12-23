@@ -6,7 +6,7 @@ title: ITAM — Privacy Policy
 
 # ITAM — Privacy Policy
 
-*CJW Apps · Last updated 1 December 2026*
+*CJW Apps · Last updated 23 December 2026*
 
 IT Asset Management by CJW Apps (ITAM) is an IT asset management program for Windows. It runs on
 your own PC and keeps its data there. This policy explains what the
@@ -23,8 +23,8 @@ Everything ITAM keeps is stored only on the PC it runs on:
 - the people who may sign in to ITAM: their names, user names, email
   addresses and roles. Passwords are stored only as salted hashes;
 - the change log of who changed what, and when;
-- the logins you save for network discovery, and the keys for Microsoft
-  Intune and Google Workspace. These are encrypted with Windows' own
+- the logins you save for network discovery and for sending email, and
+  the keys for Microsoft Intune and Google Workspace. These are encrypted with Windows' own
   data protection and can only be read on that PC by that Windows user;
 - backups, in the folder you choose;
 - a small diagnostic log, which never contains passwords or keys.
@@ -57,6 +57,9 @@ address) and the sign-in or request described.
 | Google (sign-in) | If you allow signing in to ITAM with Google accounts | The person signs in on Google's own page; ITAM receives their name and email address |
 | Google Workspace | If you connect Google Workspace | ITAM **reads** your organisation's devices and licence counts, to add them to the inventory. It changes nothing in Google Workspace |
 | CJW Apps lifecycle updates (cjw-apps.com) | With ITAM Pro and above, once a month unless an administrator switches it off, or when someone presses **Check now** | Downloads the signed list of hardware models' support dates. Only the download is made: nothing about you, your assets or your licence is sent |
+| Your own email service: your mail server, Microsoft 365, or Outlook on the PC | If an administrator switches email on | ITAM sends alert emails (names of assets, licences and contracts, and their dates) to the people an administrator chooses. They go through your own email service, never through CJW Apps |
+| Servers on your certificates list | If an administrator adds them, about once a day | ITAM reads the security certificate the server shows to anyone who connects. Nothing else is sent |
+| CJW Apps version and licence notices (cjw-apps.com) | In the Download version, about once a day | Downloads two signed lists: the newest version, and licence keys that have been cancelled. Only the download is made: nothing about you, your assets or your licence is sent |
 | Microsoft Store | In the copy installed from the Microsoft Store | Checks whether ITAM Pro is active. Microsoft handles the subscription and payment; ITAM never sees payment details |
 | Devices on your own network | When you run network discovery | ITAM asks the devices in the ranges you choose what they are, using the logins you saved |
 

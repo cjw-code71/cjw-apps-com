@@ -54,8 +54,8 @@ Press a picture to see it full size.
 
 | Edition | What you get | Price |
 |---|---|---|
-| **Free** | Up to 50 assets, with network discovery, CSV imports, CSV and Excel exports, software licences, alerts, QR labels, roles, the Finance page, operating system support and backups | Free |
-| **ITAM Pro** | No asset limit, plus Microsoft Intune and Google Workspace device imports, on demand or on a schedule, stocktakes with a phone, photos and files, disposal records, PDF reports, and monthly lifecycle date updates | £44.99 a month, or £454.99 a year (save about £85 a year), with a 30-day free trial |
+| **Free** | Up to 50 assets, with network discovery, CSV imports, CSV and Excel exports, software licences, alerts, QR labels, roles, the Finance page, operating system support, a renewal calendar, certificate checks and backups | Free |
+| **ITAM Pro** | No asset limit, plus Microsoft Intune and Google Workspace device imports, on demand or on a schedule, stocktakes with a phone, photos and files, disposal records, PDF reports, email alerts and monthly lifecycle date updates | £44.99 a month, or £454.99 a year (save about £85 a year), with a 30-day free trial |
 
 </div>
 
@@ -69,7 +69,22 @@ Press a picture to see it full size.
   <div class="callout"><strong>Your data stays on your PC</strong><p>No ITAM account and no cloud of ours. Back it up to any folder you choose.</p></div>
 </div>
 
-## New in version 2.10.1
+## New in version 2.12.0
+
+- **Renewal calendar:** warranties, licence and contract renewals, last days to give notice, support end dates and
+  replacements in one list, soonest first, with a download for Outlook or Google Calendar.
+- **Security certificates:** ITAM checks the certificates of your web sites, mail servers and network devices every
+  day and warns you before they end. Network scans offer the ones they find.
+- **Email alerts (ITAM Pro):** daily reminders and a weekly calendar for the people you choose, sent through your own
+  mail server, Microsoft 365 or Outlook on the PC.
+- **Accessibility options** on the sign-in page and in the side menu, saved for each person: text size, high contrast,
+  bigger buttons and spacing, less movement, underlined links and Read aloud under the mouse. ITAM also works better
+  with a keyboard and with screen readers, and text and buttons have stronger colours.
+- **Automatic sign-out:** a warning with **Stay signed in** for the last minute, and it can now also be after 5 or 10
+  minutes.
+- **Security and reliability fixes**, including for SNMPv3 network scans.
+
+### Also new in 2.10.1
 
 - **Signed in now:** administrators see every browser signed in to ITAM (who, which browser, where and when) and
   can sign one out straight away, for example a lost laptop, or sign out everyone else.
