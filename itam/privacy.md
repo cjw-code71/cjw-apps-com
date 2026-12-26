@@ -6,7 +6,7 @@ title: ITAM — Privacy Policy
 
 # ITAM — Privacy Policy
 
-*CJW Apps · Last updated 23 December 2026*
+*CJW Apps · Last updated 26 December 2026*
 
 IT Asset Management by CJW Apps (ITAM) is an IT asset management program for Windows. It runs on
 your own PC and keeps its data there. This policy explains what the
@@ -60,6 +60,7 @@ address) and the sign-in or request described.
 | Your own email service: your mail server, Microsoft 365, or Outlook on the PC | If an administrator switches email on | ITAM sends alert emails (names of assets, licences and contracts, and their dates) to the people an administrator chooses. They go through your own email service, never through CJW Apps |
 | Servers on your certificates list | If an administrator adds them, about once a day | ITAM reads the security certificate the server shows to anyone who connects. Nothing else is sent |
 | CJW Apps version and licence notices (cjw-apps.com) | In the Download version, about once a day | Downloads two signed lists: the newest version, and licence keys that have been cancelled. Only the download is made: nothing about you, your assets or your licence is sent |
+| CJW Apps download service | In the Download version, when the built-in administrator presses **Update now** | Downloads the new version from CJW Apps and checks it against our signed notice before installing it. Nothing about you, your assets or your licence is sent |
 | Microsoft Store | In the copy installed from the Microsoft Store | Checks whether ITAM Pro is active. Microsoft handles the subscription and payment; ITAM never sees payment details |
 | Devices on your own network | When you run network discovery | ITAM asks the devices in the ranges you choose what they are, using the logins you saved |
 
@@ -103,6 +104,11 @@ dates). The emails are sent through
 [Resend](https://resend.com/legal/privacy-policy). Both act only on our
 behalf. To have your details removed, email
 [{{ site.email }}](mailto:{{ site.email }}).
+
+We count downloads of the Download version: how many each day, and from
+which countries and internet providers. We do not keep IP addresses or
+anything else about who downloaded it, and the daily counts are deleted
+after 400 days.
 
 ## Removing your information
 

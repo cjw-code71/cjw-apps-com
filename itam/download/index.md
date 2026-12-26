@@ -19,7 +19,7 @@ assets). To try everything first, get a **free 30-day demo key** for the
 edition you want (Pro, Education or Education Trust), sent to you straight
 away.
 
-<p><a class="btn" href="{{ site.key_service }}/download/itam">Download ITAM 2.12.0 (ZIP, about 23 MB)</a>
+<p><a class="btn" href="{{ site.key_service }}/download/itam">Download ITAM 2.13.0 (ZIP, about 23 MB)</a>
 <a class="btn ghost" href="demo.html">Try every feature free for 30 days</a>
 {% if site.paddle.env == "production" %}<a class="btn ghost" href="buy.html">Buy a licence key</a>{% endif %}</p>
 
@@ -41,7 +41,7 @@ Press a picture to see it full size.
 ## Why IT teams, schools and trusts choose it
 
 - **Your own server, your own updates:** run ITAM as a Windows service so colleagues use it from their browsers,
-  and install updates when it suits you.
+  and install updates when it suits you, with **Update now** in ITAM.
 - **A yearly licence key with an invoice:** no Microsoft account or app store needed. Keys work offline.
 - **One register for everything:** PCs, laptops, Chromebooks, iPads, phones, printers, servers, network kit and
   software licences, with warranties, costs and end-of-support dates.
@@ -60,7 +60,7 @@ Press a picture to see it full size.
 
 | Edition | For | What it adds | Price a year (ex VAT) |
 |---|---|---|---|
-| **Free** | Anyone | Up to 50 assets, with no key and no sign-up | Free |
+| **Free** | Anyone | Up to 50 assets, with repairs and planned checks, QR labels to scan with a phone and a renewal calendar. No key and no sign-up | Free |
 | **Pro** | SMEs | No asset limit, Microsoft Intune and Google Workspace imports, stocktakes, photos and files, disposal records, PDF reports, email alerts, monthly lifecycle date updates | £454.99 |
 | **Education** | One school | Pro, plus who has each device: staff, and pupils (name, year and class only, school-owned devices), loans with due dates, and the [DfE standards report](../dfe-standards.html) for the termly review and governors | £249 |
 | **Education Trust** | A multi-academy trust | Education for several schools in one ITAM: each school's own buildings and rooms, staff who see only their own school, transfers between schools, schools joining and leaving, and Finance by school | £349 for 2 schools, then £100 for each extra school |
@@ -76,7 +76,28 @@ schools £549.
   <div class="callout"><strong>Your data stays on your PC</strong><p>No ITAM account and no cloud of ours: your email is only used to send your key. Back it up to any folder you choose.</p></div>
 </div>
 
-## New in version 2.12.0
+## New in version 2.13.0
+
+- **Repairs:** report a fault on any asset, with who is repairing it, what it costs and whether it is under warranty.
+  ITAM keeps every repair and says when it may be better to replace the asset.
+- **Checks:** plan PAT tests, services and other regular checks for one asset or many at once. They show in the Renewal
+  Calendar, and **Repairs & Checks** in the side menu lists what is being repaired and what is due.
+- **Scan a label with your phone** to see the asset, change its status or room, add a note, report a fault, finish a
+  repair or record a check. The label of a deleted asset says what it was, and an Editor can bring it back.
+- **A page made for phones:** open ITAM on a phone to find an asset, carry on with a stocktake (Pro and Education editions), or see the repairs and
+  checks to do.
+- **Update now:** ITAM can download and install the next version itself, from **About › Updates** (built-in admin account).
+  Install this version by hand one last time.
+- **Windows service:** photos and files come along when the service is set up, and codes from an authenticator app
+  keep working.
+- **Fixes:** network access no longer stops for everybody when one person stops at the browser's certificate warning,
+  the columns you choose for the asset list stay after a restart, and there are security updates.
+
+<div class="shots">
+  <figure><a href="../guides/images/25-repairs-and-checks.png"><img src="../guides/images/25-repairs-and-checks.png" alt="Repairs and Checks: what is being repaired and which checks are due" loading="lazy" width="720" height="450"></a><figcaption>Repairs and checks in one place</figcaption></figure>
+</div>
+
+### Also new in 2.12.0
 
 - **Renewal calendar:** warranties, licence and contract renewals, last days to give notice, support end dates and
   replacements in one list, soonest first, with a download for Outlook or Google Calendar.

@@ -99,6 +99,10 @@ example <code>https://192.168.1.20:5443</code>. <code>http://</code> addresses a
 worked before and stopped, the PC's IP address may have changed: use the PC's name instead, or ask for the
 address to be reserved. If the tab says in red that network access could not start, it says why (for example
 the network port is in use: choose another and restart).</p>
+<p><strong>Phones and other computers could open ITAM, and then none of them can</strong>
+In ITAM 2.12.0 and older, one person stopping at the browser's certificate warning could end network access for
+everybody, while ITAM kept working on its own PC. Restart ITAM to get it back, and update to 2.13.0 or newer, which puts
+it right.</p>
 <p><strong>"Your connection isn't private" (NET::ERR_CERT_AUTHORITY_INVALID) on another PC</strong>
 Expected with the certificate ITAM makes itself. Check the certificate's fingerprint in the browser matches
 the one in <strong>Settings → Server &amp; Access</strong>, then choose <strong>Advanced → Continue</strong>. To stop the warning, install the
@@ -448,6 +452,6 @@ Please include:
 Remove anything private first; ITAM never writes passwords to it.</p>
 <div class="pager"><a href="03-User-Guide.html">&larr; 3. User Guide</a><span></span></div>
 </main>
-<footer>ITAM 2.12.0 · Microsoft Store version · CJW Apps · support@cjw-apps.com · cjw-apps.com</footer>
+<footer>ITAM 2.13.0 · Microsoft Store version · CJW Apps · support@cjw-apps.com · cjw-apps.com</footer>
 </body>
 </html>

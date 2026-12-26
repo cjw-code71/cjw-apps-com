@@ -95,6 +95,33 @@ blocking programs that are not well known: ask your IT team to allow <code>CJW_A
 <a href="mailto:support@cjw-apps.com">support@cjw-apps.com</a>. Before <strong>Extract All</strong>, you can also right-click the ZIP, choose
 <strong>Properties</strong>, tick <strong>Unblock</strong> and press <strong>OK</strong>. If your antivirus holds the program, add an exclusion for ITAM's
 folder (for example <code>C:\Apps\ITAM</code>).</p>
+<h3 id="itam-does-not-start-after-an-update">ITAM does not start after an update</h3>
+<p><strong>Update now</strong> goes back to the old version by itself when the new one does not start. If ITAM still does not open,
+go back by hand. Your data is in ITAM's folder and in its <code>backups</code> folder.</p>
+<ol>
+<li>Make sure ITAM is closed: no ITAM icon near the clock, and no <code>CJW_Apps_ITAM.exe</code> in Task Manager.</li>
+<li>Copy everything in <code>_update\old</code> (in ITAM's folder) over ITAM's folder, and replace the files. If you updated by
+   hand, extract the previous version's zip over the folder instead.</li>
+<li>Start <code>CJW_Apps_ITAM.exe</code>.</li>
+<li>If it says the database was created by a newer version of ITAM, put the database from before the update back too:
+   close ITAM, move <code>itam_local.db</code> (and <code>itam_local.db-wal</code> and <code>itam_local.db-shm</code>, if they are there) to another
+   folder, copy the newest <code>itam_before_upgrade_...db</code> from <code>backups</code> to ITAM's folder, and rename the copy
+   <code>itam_local.db</code>. Then start ITAM.</li>
+</ol>
+<p>Put the program and the database back together: an older ITAM does not open a database a newer one has upgraded.
+<code>_update\update.log</code> says what happened; send it with your email to
+<a href="mailto:support@cjw-apps.com">support@cjw-apps.com</a>.</p>
+<p><strong>The data looks wrong after an update</strong>
+Restore the full backup ITAM made just before the update: <strong>Settings → Backups &amp; Storage → Restore...</strong>.</p>
+<p><strong>"The download was cut off" or "The new version could not be downloaded"</strong>
+An antivirus program (Norton, Avast and AVG for example) may hold a new download back while it checks it. ITAM tries
+again by itself for about two minutes. If it still fails, nothing was changed: wait a few minutes and press <strong>Update
+now</strong> again, or update by hand.</p>
+<p><strong>"The new version could not be started on this PC"</strong>
+An antivirus program or your organisation's policy stopped it. Nothing was changed. Allow ITAM's folder (see above),
+or update by hand.</p>
+<p><strong>"ITAM cannot write to its own folder"</strong>
+The Windows user who runs ITAM may not change files there. Update by hand with an account that may.</p>
 <p><strong>"Port 5050 is already in use"</strong>
 ITAM uses the next free port instead and opens it automatically. To choose a port yourself:
 <strong>Settings → Server &amp; Access</strong>, then <strong>Restart</strong>.</p>
@@ -106,6 +133,10 @@ example <code>https://192.168.1.20:5443</code>. <code>http://</code> addresses a
 worked before and stopped, the PC's IP address may have changed: use the PC's name instead, or ask for the
 address to be reserved. If the tab says in red that network access could not start, it says why (for example
 the network port is in use: choose another and restart).</p>
+<p><strong>Phones and other computers could open ITAM, and then none of them can</strong>
+In ITAM 2.12.0 and older, one person stopping at the browser's certificate warning could end network access for
+everybody, while ITAM kept working on its own PC. Restart ITAM to get it back, and update to 2.13.0 or newer, which puts
+it right.</p>
 <p><strong>"Your connection isn't private" (NET::ERR_CERT_AUTHORITY_INVALID) on another PC</strong>
 Expected with the certificate ITAM makes itself. Check the certificate's fingerprint in the browser matches
 the one in <strong>Settings → Server &amp; Access</strong>, then choose <strong>Advanced → Continue</strong>. To stop the warning, install the
@@ -430,8 +461,8 @@ right-click it and choose <strong>Quit ITAM</strong> to stop the program.</p>
 <p><strong>Will I lose my data if I delete ITAM's folder?</strong>
 Yes: the database and (unless you chose another folder) the backups are in that folder. Before removing ITAM or
 moving to another PC, open <strong>Settings → Backups &amp; Storage</strong>, set a backup folder elsewhere (Documents or a
-network drive) and make a <strong>full backup</strong>; on the new installation, restore it. Updates (extracting the new zip
-over the folder) keep your data.</p>
+network drive) and make a <strong>full backup</strong>; on the new installation, restore it. Updates (<strong>Update now</strong>, or extracting
+the new zip over the folder) keep your data.</p>
 <h2 id="getting-help">Getting help</h2>
 <p>Open <strong>About ITAM</strong> (left menu) and press the <strong>Support</strong> link, or e-mail <strong>support@cjw-apps.com</strong>.
 Please include:
@@ -446,6 +477,6 @@ Please include:
 Remove anything private first; ITAM never writes passwords to it.</p>
 <div class="pager"><a href="03-User-Guide.html">&larr; 3. User Guide</a><span></span></div>
 </main>
-<footer>ITAM 2.12.0 · Download version · CJW Apps · support@cjw-apps.com · cjw-apps.com</footer>
+<footer>ITAM 2.13.0 · Download version · CJW Apps · support@cjw-apps.com · cjw-apps.com</footer>
 </body>
 </html>

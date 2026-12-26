@@ -88,6 +88,8 @@ use the same dates; CSV files write them <code>2027-12-31</code>.</p>
 <li><a href="#stocktake">Stocktake</a> (Pro)</li>
 <li><a href="#attachments">Attachments</a> (Pro)</li>
 <li><a href="#devices-given-out-and-loans">Devices given out and loans</a> (Education)</li>
+<li><a href="#an-asset-on-a-phone">An asset on a phone</a></li>
+<li><a href="#repairs-and-checks">Repairs and checks</a></li>
 <li><a href="#disposal">Disposal</a> (Pro)</li>
 <li><a href="#software-licences">Software licences</a></li>
 <li><a href="#finance">Finance</a></li>
@@ -248,8 +250,9 @@ planned date again.</p>
 <li>(editor) <strong>Edit</strong> on a row changes an asset.</li>
 <li>(editor) <strong>More → Decommission</strong> retires an asset. It stays in the inventory with status Decommissioned, so its
   history is kept. The edit form has a <strong>Decommission</strong> button too.</li>
-<li><strong>More → Delete permanently</strong> (admin) removes it for good, after a confirmation. It is also in the edit form
-  and in the asset's details.</li>
+<li><strong>More → Delete permanently</strong> (admin) removes it, after a confirmation. It is also in the edit form and in the
+  asset's details. Its photos, files, repairs and checks are gone for good. Its details stay in the asset history, so
+  an editor can bring the asset back <a href="#an-asset-on-a-phone">from its label</a>.</li>
 <li><strong>History</strong> (at the end of an asset's details) shows the last change: when, who (a user name, or <em>Scheduled run
   (automatic)</em>), how (by hand, Edit together, CSV import, Microsoft Intune, Google Workspace or network scan) and each
   field that changed, from its old value to the new one. <strong>View full history</strong> opens every change, newest first, with
@@ -273,7 +276,7 @@ change page). A bar shows how many are ticked: press <strong>Edit together...</s
 <strong>Settings → Import &amp; Export</strong> or <strong>Settings → Config CI &amp; Taxonomy</strong>.</p>
 <h2 id="qr-labels">QR labels</h2>
 <p>Each asset can have a label with a <strong>QR code</strong>. Scanning it with a phone or tablet camera opens the asset in ITAM
-(sign in first if asked). The label also shows the asset tag (or the name, if there is no tag), the name and, if you
+(sign in first if asked). A phone opens a page made for it: see <a href="#an-asset-on-a-phone">An asset on a phone</a>. The label also shows the asset tag (or the name, if there is no tag), the name and, if you
 like, the school, the room and your organisation's name.</p>
 <p><strong>To print labels</strong>, press <strong>Print QR Labels</strong> in the side menu. You can also tick assets in the list and press
 <strong>Print labels...</strong>, or open an asset and press <strong>Print label</strong>. Then choose:
@@ -350,6 +353,83 @@ given out before you started using ITAM). Press <strong>Give out</strong>.
 gets its old status back. The record stays under <strong>Earlier</strong>, and the asset's History shows who had it and when.</p>
 <p><strong>Devices Out</strong> in the side menu lists every device given out in your schools, late loans first. Loans past their
 due date also show on the bell for editors of that school.</p>
+<h2 id="an-asset-on-a-phone">An asset on a phone</h2>
+<p>Scan an asset's label with your phone's camera app. The phone needs to reach ITAM, so it must be on your network. You
+see the asset's status, user, place, warranty and notes.</p>
+<figure><img alt="" src="images/26-on-a-phone.png" loading="lazy" /><figcaption class="figure-caption">ITAM on a phone: the start page, an asset, and finishing a repair</figcaption></figure>
+<p>Editors can also:</p>
+<ul>
+<li>change its <strong>Status</strong>, and its <strong>Room</strong> (or its <strong>Location</strong>, if you do not use rooms);</li>
+<li><strong>Add a note</strong>: it goes under the asset's notes with the date and your name;</li>
+<li><strong>Report a fault</strong> (see <a href="#repairs-and-checks">Repairs and checks</a>);</li>
+<li><strong>Finish the repair</strong> of an asset that is being repaired;</li>
+<li>record a planned check as <strong>Passed today</strong> or <strong>Failed</strong>;</li>
+<li><strong>Add a photo</strong> (ITAM Pro and the Education editions).</li>
+</ul>
+<p>Viewers can look but not change anything. Decommissioning, disposals and loans have their own steps, so they are not on
+the phone pages: do those on a computer.</p>
+<p><strong>A decommissioned asset</strong> says so. Editors can choose a status and press <strong>Put it back in use</strong>, unless it has been
+disposed of.</p>
+<p><strong>A deleted asset</strong> shows <strong>Asset not found</strong>, with what it was, when it was deleted and who deleted it. Editors can
+choose a status and press <strong>Bring it back</strong>. The asset gets its details, its room and its history back, and the label
+works again. Photos, files, repairs and checks were removed with it and do not come back. If another asset now has the
+same name, tag or serial number, the page shows that asset instead. ITAM knows what the asset was for as long as it
+keeps the asset history (<strong>Settings → Hardware &amp; Logs → Change log &amp; history</strong>). After that, and for an asset at a school you cannot see, the
+page only says the asset was not found.</p>
+<p><strong>Look up another</strong> finds an asset with no label: type its tag, serial number, name or user, or part of one. While a
+phone is checking a <a href="#stocktake">stocktake</a>, labels open the stocktake instead.</p>
+<p><strong>ITAM start page</strong> is what a phone shows when you open ITAM itself: find an asset, open stocktakes, what is being
+repaired and the checks that are due. The rest of ITAM needs a computer's screen. If you do need it on a phone, press
+<strong>Computer version</strong> at the bottom: ITAM is then laid out as on a computer, so zoom in with two fingers. <strong>Phone
+version</strong> brings you back. Tablets always show the full ITAM.</p>
+<h2 id="repairs-and-checks">Repairs and checks</h2>
+<p>Every asset's details have a <strong>Repairs and Checks</strong> box. Editors use it; Viewers can read it. It is in every edition.</p>
+<p><strong>Report a fault.</strong> Press <strong>Report a fault</strong>, say what is wrong and who is repairing it, then press <strong>Report the
+fault</strong>. The asset goes into <strong>Maintenance</strong>, so everyone can see it is out of use. Untick <strong>Out of use</strong> if people can
+carry on using it. An asset has one repair open at a time.</p>
+<p><strong>While it is being repaired</strong> you can change who has it, the cost or quote, the warranty tick and the notes. Press
+<strong>Save changes</strong>. An asset out of use for a repair cannot be given out until the repair is finished.</p>
+<p><strong>Finish repair.</strong> Choose how it ended:</p>
+<table>
+<thead>
+<tr>
+<th>How it ended</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Repaired</strong>, <strong>Replaced under warranty</strong> or <strong>No fault found</strong></td>
+<td>The asset gets back the status it had before</td>
+</tr>
+<tr>
+<td><strong>Not worth repairing</strong></td>
+<td>It stays in <strong>Maintenance</strong>: replace it or dispose of it next</td>
+</tr>
+</tbody>
+</table>
+<p>If the invoice comes later, open <strong>Earlier repairs</strong> and press <strong>Add cost</strong>. <strong>Cancel repair</strong> is for one reported by
+mistake: it no longer counts.</p>
+<p><strong>Repair or replace.</strong> ITAM compares the repairs with a new one and shows its advice. It never changes anything itself.</p>
+<ul>
+<li><strong>Claim on the warranty</strong>: the asset is still under warranty, and the repair is not marked as a warranty repair.</li>
+<li><strong>Consider replacing it</strong>: the repairs come to half the cost of a new one or more, there were three or more in the last
+  12 months, or its replace-by date has passed. A new one costs the asset's <strong>Replacement cost</strong>, or its purchase cost
+  when that is empty.</li>
+<li><strong>Worth repairing</strong>: none of these.</li>
+</ul>
+<p>You see costs only with <strong>Can see costs</strong>. Without it, the advice leaves them out and says so.</p>
+<p><strong>Plan a check.</strong> For anything done on a date: a PAT test, a service, a battery check. Press <strong>Plan a check</strong>, name it,
+choose how often and when it is next due. When it is done, press <strong>Passed</strong> or <strong>Failed</strong>:</p>
+<ul>
+<li><strong>Passed</strong>: the next date is counted from that day. A check planned <strong>Once</strong> is finished.</li>
+<li><strong>Failed</strong>: it stays due until it passes. ITAM offers to report a fault at the same time.</li>
+</ul>
+<p><strong>Several assets at once.</strong> Tick them in the asset list and press <strong>Checks...</strong>. You can plan the same check for all of
+them, or record one that was done on all of them, for example a PAT test of a room.</p>
+<p><strong>Repairs &amp; Checks</strong> in the side menu lists what is being repaired now, longest first, and the checks that are overdue or
+due in the next 30 days. Checks are in the <a href="#renewal-calendar">Renewal calendar</a> too.</p>
+<figure><img alt="" src="images/25-repairs-and-checks.png" loading="lazy" /><figcaption class="figure-caption">Repairs and Checks: what is being repaired, and the checks that are due</figcaption></figure>
 <h2 id="disposal">Disposal</h2>
 <p><em>ITAM Pro and above.</em> Dispose of an asset with a clear record: why, who agreed, where it went, and proof that its
 data was destroyed.</p>
@@ -577,6 +657,10 @@ groups: the next 30 days, 31 to 60, 61 to 90 and 91 to 180 days, and anything th
 <tr>
 <td><strong>Certificate ends</strong></td>
 <td>A certificate on the <strong>Certificates</strong> list</td>
+</tr>
+<tr>
+<td><strong>Planned check due</strong></td>
+<td>A check planned in the asset's <a href="#repairs-and-checks">Repairs and Checks</a> box</td>
 </tr>
 </tbody>
 </table>
@@ -914,6 +998,6 @@ forever; 2 years at first).</li>
 </ul>
 <div class="pager"><a href="02-Installation-and-Configuration.html">&larr; 2. Installation &amp; Configuration</a><a href="04-Troubleshooting.html">4. Troubleshooting &rarr;</a></div>
 </main>
-<footer>ITAM 2.12.0 · Download version · CJW Apps · support@cjw-apps.com · cjw-apps.com</footer>
+<footer>ITAM 2.13.0 · Download version · CJW Apps · support@cjw-apps.com · cjw-apps.com</footer>
 </body>
 </html>

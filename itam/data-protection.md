@@ -7,7 +7,7 @@ description: How ITAM handles personal data under UK GDPR, for data protection o
 
 # ITAM — Data protection
 
-*CJW Apps · Last updated 23 December 2026*
+*CJW Apps · Last updated 26 December 2026*
 
 For data protection officers in schools, multi-academy trusts and
 businesses. In short: **ITAM runs on your own server and your data never
@@ -70,8 +70,9 @@ ITAM only contacts an outside service when an administrator sets it up:
   certificate each one shows to anyone who connects.
 - **Version and licence notices** (Download version only): about once a
   day ITAM downloads the newest version number and a list of cancelled
-  licence keys from cjw-apps.com. Nothing about you or your devices is
-  sent.
+  licence keys from cjw-apps.com. When the built-in administrator
+  presses **Update now**, ITAM downloads the new version from CJW Apps.
+  Nothing about you or your devices is sent.
 - **Microsoft Store** (Store version only), to check whether ITAM Pro is
   active.
 

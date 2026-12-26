@@ -31,7 +31,8 @@ Press a picture to see it full size.
    NAS boxes on your network. Nothing is installed on them.
 2. **Bring in your spreadsheet.** Import your current list from a CSV file. You see every row, and every change,
    before anything is saved.
-3. **Label your kit.** Print QR labels on A4 sheets and open any asset by scanning its label with a phone.
+3. **Label your kit.** Print QR labels on A4 sheets and scan one with a phone to see
+   the asset, change its room or report a fault.
 4. **See what needs attention.** The dashboard shows warranties running out, licences due for renewal, hardware
    past its end of support, and devices on Windows or macOS versions that no longer get security updates.
 
@@ -54,7 +55,7 @@ Press a picture to see it full size.
 
 | Edition | What you get | Price |
 |---|---|---|
-| **Free** | Up to 50 assets, with network discovery, CSV imports, CSV and Excel exports, software licences, alerts, QR labels, roles, the Finance page, operating system support, a renewal calendar, certificate checks and backups | Free |
+| **Free** | Up to 50 assets, with network discovery, CSV imports, CSV and Excel exports, software licences, alerts, QR labels to scan with a phone, roles, the Finance page, operating system support, a renewal calendar, repairs and planned checks, certificate checks and backups | Free |
 | **ITAM Pro** | No asset limit, plus Microsoft Intune and Google Workspace device imports, on demand or on a schedule, stocktakes with a phone, photos and files, disposal records, PDF reports, email alerts and monthly lifecycle date updates | £44.99 a month, or £454.99 a year (save about £85 a year), with a 30-day free trial |
 
 </div>
@@ -69,7 +70,24 @@ Press a picture to see it full size.
   <div class="callout"><strong>Your data stays on your PC</strong><p>No ITAM account and no cloud of ours. Back it up to any folder you choose.</p></div>
 </div>
 
-## New in version 2.12.0
+## New in version 2.13.0
+
+- **Repairs:** report a fault on any asset, with who is repairing it, what it costs and whether it is under warranty.
+  ITAM keeps every repair and says when it may be better to replace the asset.
+- **Checks:** plan PAT tests, services and other regular checks for one asset or many at once. They show in the Renewal
+  Calendar, and **Repairs & Checks** in the side menu lists what is being repaired and what is due.
+- **Scan a label with your phone** to see the asset, change its status or room, add a note, report a fault, finish a
+  repair or record a check. The label of a deleted asset says what it was, and an Editor can bring it back.
+- **A page made for phones:** open ITAM on a phone to find an asset, carry on with a stocktake (ITAM Pro), or see the repairs and
+  checks to do.
+- **Fixes:** network access no longer stops for everybody when one person stops at the browser's certificate warning,
+  the columns you choose for the asset list stay after a restart, and there are security updates.
+
+<div class="shots">
+  <figure><a href="../guides/images/25-repairs-and-checks.png"><img src="../guides/images/25-repairs-and-checks.png" alt="Repairs and Checks: what is being repaired and which checks are due" loading="lazy" width="720" height="450"></a><figcaption>Repairs and checks in one place</figcaption></figure>
+</div>
+
+### Also new in 2.12.0
 
 - **Renewal calendar:** warranties, licence and contract renewals, last days to give notice, support end dates and
   replacements in one list, soonest first, with a download for Outlook or Google Calendar.

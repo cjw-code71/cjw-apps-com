@@ -159,11 +159,11 @@ in, and others connect to it with their browser.</p>
 </ol>
 <ul>
 <li><strong>New versions:</strong> about once a day ITAM reads CJW Apps' signed notice of the newest version from <code>cjw-apps.com</code>
-  (nothing is sent). When there is a newer one, administrators see a banner with <strong>What's new</strong>, <strong>Download</strong> and
+  (nothing is sent). When there is a newer one, administrators see a banner with <strong>What's new</strong>, <strong>Update now</strong> and
   <strong>Later</strong> (Later hides it until the next version), and <strong>About → Updates</strong> shows it too, with <strong>Check for
   updates</strong> to look now. A PC without internet shows nothing.</li>
-<li><strong>Updates:</strong> quit ITAM (tray icon → <strong>Quit ITAM</strong>), then extract the new zip over the same folder. Your data
-  (<code>itam_local.db</code>, <code>backups</code>, <code>attachments</code>) stays. When an update needs to change the database, ITAM first checks
+<li><strong>Updating:</strong> press <strong>Update now</strong> (the built-in <code>admin</code> account only), or update by hand. See
+  <a href="#updating-itam">Updating ITAM</a>. Your data (<code>itam_local.db</code>, <code>backups</code>, <code>attachments</code>) stays either way. When an update needs to change the database, ITAM first checks
   the database is healthy, then saves a copy and checks the copy, and only then upgrades it. The copy
   (<code>itam_before_upgrade_...db</code>) is kept in the <code>backups</code> folder, and also in your own backup folder when one is
   set; <strong>Backups</strong> lists it as <strong>Before upgrade</strong>, ready to restore. The last 5 are kept. If the database is damaged,
@@ -173,6 +173,24 @@ in, and others connect to it with their browser.</p>
 <li><strong>Removing ITAM:</strong> quit it, then delete its folder. The data is in that folder, so make a backup to another
   folder first if you want to keep it (<a href="#backups">Backups</a>).</li>
 </ul>
+<h3 id="updating-itam">Updating ITAM</h3>
+<p><strong>Update now.</strong> Sign in as the built-in <code>admin</code> account, open <strong>About → Updates</strong> and press <strong>Update now</strong>. Choose a
+quiet time: everyone using ITAM is disconnected for a few minutes. ITAM then:</p>
+<ol>
+<li>downloads the new version and checks it is exactly the file CJW Apps published;</li>
+<li>makes a full database backup, listed in <strong>Settings → Backups &amp; Storage</strong>. If the backup fails, the update stops;</li>
+<li>closes, replaces its program files and opens again. The page reloads by itself.</li>
+</ol>
+<p>If the new version does not start, ITAM goes back to the version you had and says why. <strong>About → Updates</strong> and the
+change log show how the last update went. Leave the PC on until it has finished.</p>
+<p><strong>By hand.</strong> Quit ITAM (tray icon → <strong>Quit ITAM</strong>), then extract the new zip over the same folder. This is how to
+update when ITAM runs as a Windows service (stop the service first, start it afterwards), when the PC has no internet,
+or when the Windows user may not change files in ITAM's folder.</p>
+<p><strong>If the data does not look right after an update,</strong> restore the backup made just before it: <strong>Settings → Backups &amp;
+Storage</strong>, find the full backup with the time of the update and press <strong>Restore...</strong>. Anything entered since then is
+lost, so do this before people carry on working.</p>
+<p><strong>If ITAM does not open after an update,</strong> see
+<a href="04-Troubleshooting.html#itam-does-not-start-after-an-update">ITAM does not start after an update</a>.</p>
 <h3 id="moving-to-another-pc">Moving to another PC</h3>
 <ol>
 <li>On the old PC: <strong>Settings → Backups &amp; Storage → Create Full Database Backup</strong>, then <strong>Download</strong> it.</li>
@@ -197,13 +215,18 @@ when nobody is signed in, and Windows restarts it if it stops (after 1, 1 and 5 
 <ol>
 <li>Quit ITAM (tray icon → <strong>Quit ITAM</strong>).</li>
 <li>Open a Command Prompt <strong>as administrator</strong> in ITAM's folder and run <code>CJW_Apps_ITAM.exe --install-service</code>.</li>
-<li>ITAM copies its database to <code>C:\ProgramData\CJW-Apps-ITAM</code>, which only Windows (SYSTEM) and administrators
-   can open, and starts the service <strong>IT Asset Management by CJW Apps</strong>.</li>
+<li>ITAM copies its database, photos and files to <code>C:\ProgramData\CJW-Apps-ITAM</code>, which only Windows (SYSTEM) and
+   administrators can open, and starts the service <strong>IT Asset Management by CJW Apps</strong>.</li>
 </ol>
 <p>After that, opening ITAM as usual only opens the window to the service. <strong>Restart</strong> in Settings restarts the service;
 to stop it, use Windows Services (<code>services.msc</code>). Saved passwords and keys are re-encrypted so the service can read
 them. Check <strong>Settings → Backups</strong> afterwards: the default backup folder is now inside the data folder, so choose a
 folder on another drive or a NAS.</p>
+<p>ITAM 2.12.0 and older left photos and files behind when they set up the service, and ITAM then says a file is
+missing. They are still in the <code>attachments</code> folder beside <code>CJW_Apps_ITAM.exe</code>. Update ITAM by hand, start the service,
+and it fetches them by itself. Keep that folder until then. With those versions, codes from the authenticator app also
+stopped working once the service was set up. If that happened, update ITAM, stop the service and run the command in
+step 2 again, as the Windows user who ran ITAM before.</p>
 <p>To remove the service, run <code>CJW_Apps_ITAM.exe --uninstall-service</code> as administrator. The data stays in
 <code>C:\ProgramData\CJW-Apps-ITAM</code>, and ITAM keeps using it when an administrator starts it by hand.</p>
 <h3 id="licence-key-download-version">Licence key (Download version)</h3>
@@ -456,7 +479,7 @@ CJW Apps.</p>
 <tr>
 <td>Licence key check and new versions</td>
 <td><code>cjw-apps.com</code></td>
-<td>Downloading the signed list of cancelled licence keys and the notice of the newest version, about once a day (nothing is sent); <strong>Download</strong> opens <code>cjw-apps-keys.cjw-apps.workers.dev</code></td>
+<td>Downloading the signed list of cancelled licence keys and the notice of the newest version, about once a day (nothing is sent); <strong>Update now</strong> and <strong>Download</strong> fetch the new version from <code>cjw-apps-keys.cjw-apps.workers.dev</code></td>
 </tr>
 </tbody>
 </table>
@@ -578,7 +601,7 @@ Google accounts take a role too.</p>
 </tr>
 <tr>
 <td><strong>Editor</strong></td>
-<td>Everything a Viewer can, plus: add, edit and decommission assets and licences; CSV import and export; set hardware model dates and import the reference table; review devices from network scans (from the alert bell).</td>
+<td>Everything a Viewer can, plus: add, edit and decommission assets and licences; report faults and record repairs and checks; CSV import and export; set hardware model dates and import the reference table; review devices from network scans (from the alert bell).</td>
 </tr>
 <tr>
 <td><strong>Administrator</strong></td>
@@ -586,7 +609,7 @@ Google accounts take a role too.</p>
 </tr>
 <tr>
 <td><strong>Owner</strong></td>
-<td>The built-in <code>admin</code> account: everything, plus restart, shut down and factory reset, removing Microsoft or Google sign-in or a device link, and the recovery key. It cannot be removed or demoted.</td>
+<td>The built-in <code>admin</code> account: everything, plus restart, shut down, installing updates and factory reset, removing Microsoft or Google sign-in or a device link, and the recovery key. It cannot be removed or demoted.</td>
 </tr>
 </tbody>
 </table>
@@ -1616,6 +1639,6 @@ blank means the purchase cost. The currency is the one chosen on the Software Li
   typing <code>RESET</code>. A full backup is made first.</p>
 <div class="pager"><a href="01-Getting-Started.html">&larr; 1. Getting Started</a><a href="03-User-Guide.html">3. User Guide &rarr;</a></div>
 </main>
-<footer>ITAM 2.12.0 · Download version · CJW Apps · support@cjw-apps.com · cjw-apps.com</footer>
+<footer>ITAM 2.13.0 · Download version · CJW Apps · support@cjw-apps.com · cjw-apps.com</footer>
 </body>
 </html>
